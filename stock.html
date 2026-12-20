@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>주식 재무지표 자가진단기 — PER·PBR·ROE·부채비율 | 체크랩</title>
+  <meta name="description" content="주가·EPS·BPS 또는 순이익·자본·주식수를 넣으면 PER·PBR·ROE·부채비율을 자동 계산하고 한국은행 2025년 업종 평균 부채비율(전산업 116.2%·제조업 74.4%)과 비교해 확인할 신호를 정리합니다. 가상 A·B·C·D사 예시 · 투자 권유 아님.">
+  <meta name="theme-color" content="#f4f6fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a1018" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <script>try{var t=localStorage.getItem('checklab-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="체크랩 홈">
+      <span class="brand-mark" aria-hidden="true">✓</span>
+      <span class="brand-text"><strong>체크랩</strong><small>CHECKLAB</small></span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="index.html">홈</a>
+      <a href="savings.html">적금·파킹</a>
+      <a href="yearend.html">연말정산</a>
+      <a href="stock.html" aria-current="page">주식 지표</a>
+      <a href="supplement.html">영양제</a>
+      <a href="about.html">소개</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="다크 모드로 전환" aria-pressed="false">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="현재 위치">
+        <a href="index.html">홈</a><span aria-hidden="true">/</span><span aria-current="page">주식 재무지표 자가진단기</span>
+      </nav>
+      <h1 class="page-title">주식 재무지표<br>자가진단기</h1>
+      <p class="page-lead">
+        PER이 낮다고 싼 게 아니고, ROE가 높다고 좋은 회사도 아닙니다. 주가와 재무 숫자를 넣어
+        PER·PBR·ROE·부채비율을 계산하고, 한국은행 2025년 업종 평균 부채비율과 비교해 확인할 신호를 정리해 드립니다.
+      </p>
+      <div class="page-tags">
+        <span class="pill">머니체크랩 주식 기초 1/4편 연동</span>
+        <span class="pill pill--outline">가상 예시 A·B·C·D</span>
+        <span class="pill pill--outline">한국은행 2025 기준</span>
+        <span class="pill pill--outline">투자 권유 아님</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="tool-section" aria-label="주식 재무지표 자가진단기">
+    <div class="container">
+      <div class="calc-card">
+        <header class="calc-head">
+          <span class="pill">머니체크랩 주식 기초 1/4편 · 기준일 2026.12.19</span>
+          <h2 class="calc-title">주식 재무지표 자가진단기</h2>
+          <p class="calc-desc">입력값은 브라우저에서만 계산됩니다. 화면의 A·B·C·D사는 모두 실제 종목과 무관한 가상 사례입니다.</p>
+        </header>
+
+        <div class="calc-body">
+
+          <div class="preset-row" role="group" aria-label="가상 예시 불러오기">
+            <span class="preset-label">가상 예시</span>
+            <button type="button" class="preset-chip js-st-preset" data-preset="A">A사 · 일반 범위</button>
+            <button type="button" class="preset-chip js-st-preset" data-preset="B">B사 · 일회성 이익</button>
+            <button type="button" class="preset-chip js-st-preset" data-preset="C">C사 · 레버리지</button>
+            <button type="button" class="preset-chip js-st-preset" data-preset="D">D사 · 자본잠식</button>
+          </div>
+
+          <div class="field">
+            <span class="field-label" id="st-mode-label">입력 방식</span>
+            <div class="segmented" role="group" aria-labelledby="st-mode-label">
+              <button type="button" class="seg-btn is-active" data-st-mode="financial" aria-pressed="true">순이익·자본·주식수 입력</button>
+              <button type="button" class="seg-btn" data-st-mode="eps" aria-pressed="false">EPS·BPS 직접 입력</button>
+            </div>
+            <p class="field-hint">금감원 DART 공시의 손익계산서·재무상태표 숫자를 그대로 넣는 <b>순이익·자본·주식수</b> 방식이 가장 간단합니다.</p>
+          </div>
+
+          <div id="st-panel-financial">
+            <div class="field-grid">
+              <div class="field">
+                <div class="field-row">
+                  <label class="field-label" for="st-net-income">당기순이익</label>
+                  <span class="field-note">억 원 · 음수 가능</span>
+                </div>
+                <div class="input-wrap">
+                  <input id="st-net-income" class="input" type="text" inputmode="decimal" autocomplete="off" value="400">
+                  <span class="unit">억 원</span>
+                </div>
+              </div>
+              <div class="field">
+                <div class="field-row">
+                  <label class="field-label" for="st-shares">발행주식수</label>
+                  <span class="field-note">만 주</span>
+                </div>
+                <div class="input-wrap">
+                  <input id="st-shares" class="input" type="text" inputmode="numeric" autocomplete="off" value="1,000">
+                  <span class="unit">만 주</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="st-panel-eps" hidden>
+            <div class="field-grid">
+              <div class="field">
+                <div class="field-row">
+                  <label class="field-label" for="st-eps">EPS (주당순이익)</label>
+                  <span class="field-note">원 · 음수 가능</span>
+                </div>
+                <div class="input-wrap">
+                  <input id="st-eps" class="input" type="text" inputmode="decimal" autocomplete="off" value="4,000">
+                  <span class="unit">원</span>
+                </div>
+              </div>
+              <div class="field">
+                <div class="field-row">
+                  <label class="field-label" for="st-bps">BPS (주당순자산)</label>
+                  <span class="field-note">원</span>
+                </div>
+                <div class="input-wrap">
+                  <input id="st-bps" class="input" type="text" inputmode="decimal" autocomplete="off" value="32,000">
+                  <span class="unit">원</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-grid field-grid--3">
+            <div class="field">
+              <div class="field-row">
+                <label class="field-label" for="st-price">주가</label>
+                <span class="field-note">원</span>
+              </div>
+              <div class="input-wrap">
+                <input id="st-price" class="input" type="text" inputmode="numeric" autocomplete="off" value="50,000">
+                <span class="unit">원</span>
+              </div>
+            </div>
+            <div class="field">
+              <div class="field-row">
+                <label class="field-label" for="st-equity">자본총계 (기말)</label>
+                <span class="field-note">억 원 · 음수 가능</span>
+              </div>
+              <div class="input-wrap">
+                <input id="st-equity" class="input" type="text" inputmode="decimal" autocomplete="off" value="3,200">
+                <span class="unit">억 원</span>
+              </div>
+            </div>
+            <div class="field">
+              <div class="field-row">
+                <label class="field-label" for="st-debt">부채총계</label>
+                <span class="field-note">억 원</span>
+              </div>
+              <div class="input-wrap">
+                <input id="st-debt" class="input" type="text" inputmode="decimal" autocomplete="off" value="2,400">
+                <span class="unit">억 원</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-grid">
+            <div class="field">
+              <div class="field-row">
+                <label class="field-label" for="st-prev-equity">전기말 자본총계</label>
+                <span class="field-note">선택 · 억 원</span>
+              </div>
+              <div class="input-wrap">
+                <input id="st-prev-equity" class="input" type="text" inputmode="decimal" autocomplete="off" value="" placeholder="입력하면 평균 자기자본으로 ROE 계산">
+                <span class="unit">억 원</span>
+              </div>
+              <p class="field-hint">비워 두면 기말 자본총계로 ROE를 계산합니다. 넣으면 기말·전기말 <b>평균 자기자본</b>을 사용합니다.</p>
+            </div>
+            <div class="field">
+              <label class="field-label" for="st-industry">업종 평균 부채비율 비교</label>
+              <select id="st-industry" class="select" aria-label="업종 평균 부채비율 비교">
+                <option value="manufacturing">제조업 · 74.4%</option>
+              </select>
+              <p class="field-hint">한국은행 「2025년 연간 기업경영분석 결과」(2026.10.21 공표) 부채비율 기준입니다.</p>
+            </div>
+          </div>
+
+          <div class="result" aria-live="polite">
+            <div class="result-hero" id="st-hero">
+              <span class="result-hero-label">자가진단 요약</span>
+              <strong class="result-hero-value" style="font-size:clamp(25px,7vw,34px)"><span id="st-summary-value">0</span></strong>
+              <span class="result-hero-sub" id="st-summary-sub"></span>
+            </div>
+
+            <div class="metric-grid">
+              <div class="metric-card">
+                <div class="metric-top">
+                  <span class="metric-label">PER</span>
+                  <span class="badge badge--ok" id="st-per-badge">일반 범위</span>
+                </div>
+                <strong class="metric-value" id="st-per-value">0<small>배</small></strong>
+                <span class="metric-note" id="st-per-note"></span>
+              </div>
+              <div class="metric-card">
+                <div class="metric-top">
+                  <span class="metric-label">PBR</span>
+                  <span class="badge badge--ok" id="st-pbr-badge">일반 범위</span>
+                </div>
+                <strong class="metric-value" id="st-pbr-value">0<small>배</small></strong>
+                <span class="metric-note" id="st-pbr-note"></span>
+              </div>
+              <div class="metric-card">
+                <div class="metric-top">
+                  <span class="metric-label">ROE</span>
+                  <span class="badge badge--ok" id="st-roe-badge">보통</span>
+                </div>
+                <strong class="metric-value" id="st-roe-value">0<small>%</small></strong>
+                <span class="metric-note" id="st-roe-note"></span>
+              </div>
+              <div class="metric-card">
+                <div class="metric-top">
+                  <span class="metric-label">부채비율</span>
+                  <span class="badge badge--ok" id="st-debt-badge">평균 수준</span>
+                </div>
+                <strong class="metric-value" id="st-debt-value">0<small>%</small></strong>
+                <span class="metric-note" id="st-debt-note"></span>
+              </div>
+            </div>
+
+            <div class="compare-box">
+              <p class="compare-title" id="st-compare-title">업종 평균과 비교</p>
+              <div class="bar-row">
+                <span class="bar-label">내 부채비율</span>
+                <div class="bar-track"><div class="bar-fill" id="st-bar-mine" style="width:3%"></div></div>
+                <span class="bar-value" id="st-bar-mine-value">0%</span>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">업종 평균</span>
+                <div class="bar-track"><div class="bar-fill bar-fill--avg" id="st-bar-avg" style="width:3%"></div></div>
+                <span class="bar-value" id="st-bar-avg-value">0%</span>
+              </div>
+              <p class="compare-sub" id="st-compare-sub"></p>
+            </div>
+
+            <p class="alert-section-title">확인이 필요한 신호</p>
+            <div class="alert-list" id="st-flags"></div>
+
+            <p class="result-note" id="st-preset-note">현재 값은 영상의 가상 A사 예시입니다 — 4개 지표 일반 범위 예시 (실제 종목과 무관)</p>
+
+            <details class="calc-details">
+              <summary>입력값과 산출 근거 자세히 보기</summary>
+              <div class="details-body">
+                <div class="table-wrap">
+                  <table class="data-table">
+                    <thead>
+                      <tr><th scope="col">항목</th><th scope="col">값</th></tr>
+                    </thead>
+                    <tbody id="st-detail-body"></tbody>
+                  </table>
+                </div>
+                <p class="field-hint">EPS = 당기순이익 ÷ 발행주식수, BPS = 자본총계 ÷ 발행주식수. ROE는 전기말 자본총계를 입력하면 (기말+전기말)÷2 평균 자기자본을 사용하고, 비워 두면 기말 자본총계를 사용합니다. 한국거래소(KRX) 기준으로 EPS·ROE는 직전 4개 분기 지배지분 실적, BPS는 최근 분기말 지배지분 자본총계이며 자기주식을 제외합니다. 음수 지표는 ‘산출 불가’로 표시합니다.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+
+      <!-- [AdSense 자리] 승인 후 계산기 아래·관련 영상 위 여백에 광고 코드를 삽입할 수 있습니다. -->
+      <div class="related-video">
+        <span class="rv-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8ZM10 15V9l5 3-5 3Z"/></svg>
+        </span>
+        <div class="rv-body">
+          <span class="rv-label">함께 보면 좋은 영상 · 머니체크랩 주식 기초 1/4편</span>
+          <strong class="rv-title">초보자가 주식 사기 전 꼭 봐야 할 핵심 재무지표 4가지 (PER·PBR·ROE·부채비율)</strong>
+          <p class="rv-desc">가상 기업 A·B·C사를 나란히 대조해 PER·PBR·ROE·부채비율의 함정과 금감원 DART·한국거래소 KRX에서 직접 확인하는 순서를 정리한 본편입니다. 기준일 2026.12.19.</p>
+          <div class="rv-links">
+            <a class="rv-link rv-link--yt" href="https://youtu.be/YhWInfg6xh0" target="_blank" rel="noopener noreferrer">본편 보기 ↗</a>
+            <a class="rv-link" href="https://www.youtube.com/playlist?list=PLGsWSmULN5LQ" target="_blank" rel="noopener noreferrer">주식 기초 4편 재생목록 ↗</a>
+            <a class="rv-link" href="https://www.youtube.com/@moneychecklab" target="_blank" rel="noopener noreferrer">머니체크랩 채널 ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-label="설명과 공식 출처">
+    <div class="container container--narrow">
+      <article class="article">
+
+        <h2>4가지 지표, 공식은 이렇게 생겼습니다</h2>
+        <div class="key-figures">
+          <div class="key-figure"><span>PER</span><strong>주가 ÷ EPS</strong><small>시가총액 ÷ 당기순이익</small></div>
+          <div class="key-figure"><span>PBR</span><strong>주가 ÷ BPS</strong><small>BPS = 자본총계 ÷ 주식수</small></div>
+          <div class="key-figure"><span>ROE</span><strong>순이익 ÷ 평균자본</strong><small>× 100</small></div>
+          <div class="key-figure"><span>부채비율</span><strong>부채총계 ÷ 자본총계</strong><small>× 100</small></div>
+        </div>
+        <p>
+          한국거래소(KRX) 「투자지표 산출 상세안내」 기준으로 EPS와 ROE는 직전 4개 분기 지배지분 실적을 쓰고,
+          BPS는 최근 분기말 지배지분 자본총계를 유통주식수(자기주식 제외)로 나눈 값입니다. PBR·PER·ROE가 음수이면
+          정보 왜곡을 막기 위해 ‘산출 불가’로 표시합니다. 금융감독원 OpenDART의 ‘단일회사 주요 재무지표’에서는
+          ROE(M211550) = 당기순이익 ÷ ((기초 자본총계 + 기말 자본총계) ÷ 2), 부채비율(M221100) = 부채총계 ÷ 자본총계로
+          계산합니다.
+        </p>
+        <div class="callout">
+          <strong>숫자는 재무제표 세 곳에서 나옵니다</strong><br>
+          손익계산서의 당기순이익 → PER·ROE / 재무상태표의 자본총계와 부채총계 → PBR·ROE·부채비율 /
+          주식수(유통주식수) → EPS·BPS. 계산기에서 EPS·BPS를 직접 입력하는 모드에서는 EPS·BPS가 같은 주식수 기준이라고 가정하고
+          ROE = (EPS ÷ BPS) × (기말자본 ÷ 평균자본) × 100으로 계산합니다.
+        </div>
+
+        <h2>가상 A·B·C·D사로 보는 4가지 함정</h2>
+        <p>
+          영상에 등장한 가상 기업 예시입니다. 실제 종목과 무관하며, 숫자 하나만 보고 판단하면 어디서 틀리는지 보여 줍니다.
+        </p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <caption>가상 사례 · 투자 권유 아님</caption>
+            <thead>
+              <tr><th scope="col">구분</th><th scope="col">A사</th><th scope="col">B사</th><th scope="col">C사</th><th scope="col">D사</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>주가</td><td>50,000원</td><td>10,000원</td><td>20,000원</td><td>10,000원</td></tr>
+              <tr><td>당기순이익</td><td>400억 원</td><td>200억 원</td><td>150억 원</td><td>-50억 원</td></tr>
+              <tr><td>EPS</td><td>4,000원</td><td>2,000원</td><td>1,500원</td><td>-500원</td></tr>
+              <tr><td>PER</td><td>12.5배</td><td>5.0배 → 정상화 33.3배</td><td>13.3배</td><td>산출 불가</td></tr>
+              <tr><td>BPS · PBR</td><td>32,000원 · 1.56배</td><td>30,000원 · 0.33배</td><td>6,000원 · 3.33배</td><td>자본잠식 · 산출 불가</td></tr>
+              <tr><td>ROE</td><td>12.5%</td><td>6.7% → 정상화 1.0%</td><td>25.0%</td><td>산출 불가</td></tr>
+              <tr><td>부채비율</td><td>75%</td><td>60%</td><td>400%</td><td>산출 불가</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li><strong>A사 — 4개 지표 모두 일반 범위</strong> — PER 12.5배, PBR 1.56배, ROE 12.5%, 부채비율 75%로 제조업 평균(74.4%)과 비슷한 수준입니다. 그래도 업종과 사업 내용을 함께 봐야 합니다.</li>
+          <li><strong>B사 — PER 5배의 함정</strong> — 당기순이익 200억 원 중 170억 원(85%)이 자산처분 같은 일회성 이익입니다. 이를 빼면 순이익 30억 원, EPS 300원으로 PER은 33.3배, ROE는 1.0%로 바뀝니다. 영업이익과 당기순이익의 괴리, 주석의 일회성 손익을 확인해야 합니다.</li>
+          <li><strong>C사 — ROE 25%의 함정</strong> — 자기자본이 600억 원으로 작아 ROE가 25%로 높아 보이지만, 부채 2,400억 원으로 재무레버리지가 5.0배이고 ROA는 5.0%입니다. ROE = 순이익률 × 총자산회전율 × 재무레버리지로 나눠 보면 부채가 ROE를 키운 것을 알 수 있습니다.</li>
+          <li><strong>D사 — 자본잠식</strong> — 자본총계가 -500억 원이면 PBR·ROE·부채비율을 계산할 수 없습니다. PBR 1배 미만도 청산가치 이하를 뜻하지 않으므로(자산을 실제로 판 값이 아님) 자본잠식과는 구분해야 합니다.</li>
+        </ul>
+
+        <h2>부채비율은 업종마다 정상 수준이 다릅니다</h2>
+        <p>
+          한국은행 「2025년 연간 기업경영분석 결과」(2026.10.21 공표, 비금융 영리법인 982,767개)의 2025년 부채비율은
+          <strong>전산업 평균 116.2%, 제조업 74.4%, 비제조업 155.9%</strong>입니다. 전기가스업(250.1%)이나
+          부동산업(261.0%)처럼 설비 투자·선수금 구조상 부채가 큰 업종도 있어, 제조업 기준으로 모든 기업을 단정하면 안 됩니다.
+        </p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <caption>한국은행 「2025년 연간 기업경영분석 결과」 2025년 부채비율(%)</caption>
+            <thead>
+              <tr><th scope="col">업종</th><th scope="col">부채비율</th><th scope="col">업종</th><th scope="col">부채비율</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>전산업</td><td>116.2</td><td>제조업</td><td>74.4</td></tr>
+              <tr><td>비제조업</td><td>155.9</td><td>자동차</td><td>69.6</td></tr>
+              <tr><td>전자·영상·통신장비</td><td>50.0</td><td>화학물질·제품</td><td>72.5</td></tr>
+              <tr><td>식료품</td><td>103.5</td><td>도매·소매</td><td>114.1</td></tr>
+              <tr><td>건설업</td><td>106.6</td><td>정보통신</td><td>86.6</td></tr>
+              <tr><td>서비스업</td><td>155.7</td><td>조선·기타운수</td><td>153.2</td></tr>
+              <tr><td>전기가스업</td><td>250.1</td><td>부동산업</td><td>261.0</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          규모별로도 대기업 99.6%, 중견기업 93.8%, 중소기업 155.2%, 소기업 201.8%로 차이가 큽니다.
+          계산기에서 업종을 고르면 내 부채비율이 그 업종 평균의 몇 % 수준인지 막대로 보여 줍니다.
+        </p>
+
+        <h2>공시 원문에서 직접 확인하는 순서</h2>
+        <ol>
+          <li><strong>금융감독원 DART</strong> (<a href="https://dart.fss.or.kr" target="_blank" rel="noopener noreferrer">dart.fss.or.kr</a>) — 공시서류검색 → 회사별검색 → 정기공시 ‘사업보고서’ → ‘Ⅲ. 재무에 관한 사항’·‘2. 연결재무제표’에서 재무상태표·손익계산서·주석을 확인합니다. 공시통합검색으로 최대 3개 회사를 비교할 수 있습니다.</li>
+          <li><strong>OpenDART</strong> (<a href="https://opendart.fss.or.kr" target="_blank" rel="noopener noreferrer">opendart.fss.or.kr</a>) — 공시정보 활용마당 → 재무정보조회 → ‘단일회사 주요 재무지표’에서 ROE(M210000 계열)·안정성지표(M220000, 부채비율)를 조회할 수 있습니다.</li>
+          <li><strong>한국거래소 KRX 정보데이터시스템</strong> (<a href="https://data.krx.co.kr" target="_blank" rel="noopener noreferrer">data.krx.co.kr</a>) — 통계 → 기본 통계 → 주식 → 세부안내 → PER/PBR/배당수익률(개별종목)에서 종목별 지표를 확인합니다. 2026년 12월 25일부터 통계 화면은 로그인 없이 조회할 수 있다는 사이트 안내가 있습니다.</li>
+          <li><strong>KRX KIND</strong> (<a href="https://kind.krx.co.kr" target="_blank" rel="noopener noreferrer">kind.krx.co.kr</a>) — 투자지표 → 종목별 투자지표 추이에서 PER·PBR·ROE를 볼 수 있습니다.</li>
+          <li><strong>한국은행 ECOS</strong> (<a href="https://ecos.bok.or.kr" target="_blank" rel="noopener noreferrer">ecos.bok.or.kr</a>) — 5. 기업경영분석 → 5.1.3 자산·자본 지표에서 업종별 부채비율 통계를 내려받을 수 있습니다.</li>
+        </ol>
+
+        <h2>이 계산기가 반영한 것과 한계</h2>
+        <p>
+          계산기는 입력한 주가·순이익·자본·부채·주식수(또는 EPS·BPS)로 PER·PBR·ROE·부채비율을 계산하고, 선택한 업종
+          평균 부채비율과 비교합니다. 전기말 자본총계를 넣으면 ROE에 평균 자기자본을 사용합니다. 지표별 상태 배지와
+          확인 신호(일회성 이익 가능성, PBR 1배 미만, 높은 ROE의 레버리지 여부, 업종 평균 대비 부채비율 등)는
+          참고용 경험칙이며 투자 판단의 기준이 될 수 없습니다.
+        </p>
+        <p>
+          반영하지 않은 것으로는 우선주·자기주식 조정, 지배지분과 비지배지분 구분, 직전 4개 분기 합산(TTM) 실적,
+          업종 세부 분류, 이자보상배율·현금흐름, 일회성 손익 자동 조정 등이 있습니다. 실제 분석은 반드시 DART 사업보고서
+          원문과 최신 공시로 확인하세요.
+        </p>
+
+        <h2>공식 출처와 기준일</h2>
+        <ul class="source-list">
+          <li><b>금융감독원 전자공시시스템(DART) · OpenDART</b> — 정보검색가이드, 단일회사 주요 재무지표(수익성 M210000 · 안정성 M220000)</li>
+          <li><b>한국거래소(KRX) KIND</b> — 「투자지표 산출 상세안내」 (PER·PBR·ROE 산출식, 음수 지표 ‘산출 불가’)</li>
+          <li><b>한국거래소 정보데이터시스템</b> — PER/PBR/배당수익률(개별종목) 통계</li>
+          <li><b>한국은행</b> — 「2025년 연간 기업경영분석 결과」(2026.10.21 공표, 비금융 영리법인 982,767개) — 전산업 116.2%, 제조업 74.4%, 비제조업 155.9% 등</li>
+          <li><b>머니체크랩 주식 기초 1/4편</b> 「초보자가 주식 사기 전 꼭 봐야 할 핵심 재무지표 4가지」(2026.12.19 공개) · 기준일 2026.12.19</li>
+        </ul>
+
+        <!-- [AdSense 자리] 승인 후 아티클 하단에 광고 코드를 삽입할 수 있습니다. -->
+        <div class="disclaimer-box">
+          <strong>투자 권유 아님</strong> — 이 페이지와 계산기는 공식 자료를 바탕으로 정리한 주식 기초 참고 정보입니다.
+          특정 종목의 추천이나 투자 권유가 아니며, 화면의 A·B·C·D사는 실제 종목과 무관한 가상 사례입니다.
+          실제 투자 결정 전에는 DART 공시 원문과 금융사의 최신 조건을 직접 확인해 주세요. 투자에는 원금 손실 위험이 있습니다.
+        </div>
+
+        <details class="faq">
+          <summary>PER이 낮을수록 무조건 싼 주식인가요?</summary>
+          <p>아니요. 일회성 이익으로 당기순이익이 커지면 PER이 낮아 보이고, 업종 특성이나 성장 정체 때문에 낮게 유지될 수도 있습니다. 영상의 가상 B사처럼 일회성 이익을 걷어내면 PER이 5.0배에서 33.3배로 바뀔 수 있습니다.</p>
+        </details>
+        <details class="faq">
+          <summary>PBR이 1배 미만이면 청산가치보다 싸다는 뜻인가요?</summary>
+          <p>아니요. BPS는 장부가 기준(자본총계 ÷ 주식수)이라 자산을 실제로 팔았을 때 받을 금액과 다를 수 있습니다. ROE가 낮으면 장부가 아래에서 거래되는 것이 오히려 합리적일 수 있습니다.</p>
+        </details>
+        <details class="faq">
+          <summary>부채비율이 100%면 위험한 건가요?</summary>
+          <p>업종마다 다릅니다. 한국은행 2025년 기준 전산업 평균은 116.2%, 제조업 74.4%, 전기가스업 250.1%입니다. 같은 업종 평균과 비교하고 이자보상비율·현금흐름을 함께 확인하세요.</p>
+        </details>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" aria-label="다른 무료 도구">
+    <div class="container container--narrow tool-crossnav">
+      <div class="section-head">
+        <span class="section-kicker">More Tools</span>
+        <h2 class="section-title">다른 무료 도구도 확인해 보세요</h2>
+      </div>
+      <div class="crossnav-grid">
+        <a class="crossnav-card" href="savings.html"><span><strong>적금·파킹통장 계산기</strong><span>세후 실수령액·실질 연이율</span></span><span class="arrow" aria-hidden="true">→</span></a>
+        <a class="crossnav-card" href="yearend.html"><span><strong>2027 연말정산 체크기</strong><span>예상 환급액 계산</span></span><span class="arrow" aria-hidden="true">→</span></a>
+        <a class="crossnav-card" href="supplement.html"><span><strong>영양제 상한선·궁합</strong><span>8가지 영양제 체크</span></span><span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="index.html" aria-label="체크랩 홈">
+        <span class="brand-mark" aria-hidden="true">✓</span>
+        <span class="brand-text"><strong>체크랩</strong><small>CHECKLAB</small></span>
+      </a>
+      <p>머니체크랩·건강체크랩 영상에서 다룬 숫자를 직접 계산해 보는 무료 도구 모음입니다. 모든 계산은 이용자의 브라우저에서만 이루어지며 입력값은 서버로 전송·저장되지 않습니다.</p>
+    </div>
+    <div>
+      <p class="footer-title">무료 도구</p>
+      <ul class="footer-links">
+        <li><a href="savings.html">적금·파킹통장 세후 실수령 계산기</a></li>
+        <li><a href="yearend.html">2027 연말정산 공제·환급금 체크기</a></li>
+        <li><a href="stock.html">주식 재무지표 자가진단기</a></li>
+        <li><a href="supplement.html">영양제 상한선·궁합 체크기</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-title">채널 · 안내</p>
+      <ul class="footer-links">
+        <li><a href="https://www.youtube.com/@moneychecklab" target="_blank" rel="noopener noreferrer">머니체크랩 ↗</a></li>
+        <li><a href="https://www.youtube.com/@healthchecklab_kr" target="_blank" rel="noopener noreferrer">건강체크랩 ↗</a></li>
+        <li><a href="about.html">사이트 소개</a></li>
+        <li><a href="privacy.html">개인정보처리방침</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© 2026 체크랩 CHECKLAB. 무료 참고용 도구이며 특정 상품·종목·제품의 가입·투자·복용을 권하지 않습니다.</p>
+    <p>기준일 2026-12-20 · 공식 자료 기반</p>
+  </div>
+</footer>
+
+<script src="assets/js/common.js" defer></script>
+<script src="assets/js/stock.js" defer></script>
+</body>
+</html>

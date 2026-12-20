@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>2027 연말정산 공제·환급금 체크기 — 예상 환급액 계산 | 체크랩</title>
+  <meta name="description" content="2027년 연말정산(2026년 귀속) 예상 환급액을 계산합니다. 총급여·기납부세액·부양가족·신용카드·체크카드·월세·연금저축·IRP를 넣으면 결정세액과 환급금을 바로 확인. 국세청 공식 자료·출처 안내.">
+  <meta name="theme-color" content="#f4f6fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a1018" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <script>try{var t=localStorage.getItem('checklab-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="체크랩 홈">
+      <span class="brand-mark" aria-hidden="true">✓</span>
+      <span class="brand-text"><strong>체크랩</strong><small>CHECKLAB</small></span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="index.html">홈</a>
+      <a href="savings.html">적금·파킹</a>
+      <a href="yearend.html" aria-current="page">연말정산</a>
+      <a href="stock.html">주식 지표</a>
+      <a href="supplement.html">영양제</a>
+      <a href="about.html">소개</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="다크 모드로 전환" aria-pressed="false">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="현재 위치">
+        <a href="index.html">홈</a><span aria-hidden="true">/</span><span aria-current="page">연말정산 체크기</span>
+      </nav>
+      <h1 class="page-title">2027 연말정산<br>공제·환급금 체크기</h1>
+      <p class="page-lead">
+        2027년 1~2월에 정산하는 2026년 귀속 연말정산입니다. 총급여와 카드·월세·연금저축 납입액을 넣으면
+        예상 환급액과 12월 31일 전에 더 챙길 수 있는 공제를 바로 알려 드립니다.
+      </p>
+      <div class="page-tags">
+        <span class="pill">머니체크랩 2편 연동</span>
+        <span class="pill pill--outline">2026년 귀속 · 2027년 정산</span>
+        <span class="pill pill--outline">국세청 기준</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="tool-section" aria-label="연말정산 환급금 계산기">
+    <div class="container">
+      <div id="yeApp">
+        <div class="calc-card">
+          <header class="calc-head">
+            <span class="pill">머니체크랩 2편 · 국세청 2026년 연말정산 신고안내 기준</span>
+            <h2 class="calc-title">2027 연말정산 예상 환급금 계산기</h2>
+            <p class="calc-desc">총급여와 카드 사용액만 넣어도 예상 환급액(또는 추가 납부액)이 바로 계산됩니다. 입력값은 브라우저에서만 계산됩니다.</p>
+          </header>
+
+          <div class="calc-body">
+
+            <div class="field">
+              <div class="field-row">
+                <label class="field-label" for="ye-salary">총급여 (연봉)</label>
+                <span class="field-note">비과세 제외 · 만원 단위</span>
+              </div>
+              <div class="input-wrap">
+                <input id="ye-salary" class="input" type="text" inputmode="numeric" autocomplete="off" value="5,000">
+                <span class="unit">만원</span>
+              </div>
+              <div class="chips" role="group" aria-label="총급여 빠른 선택">
+                <button type="button" class="chip js-ye-salary" data-value="3000">3천만</button>
+                <button type="button" class="chip js-ye-salary" data-value="5000">5천만</button>
+                <button type="button" class="chip js-ye-salary" data-value="7000">7천만</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="field-row">
+                <label class="field-label" for="ye-paid">기납부 소득세</label>
+                <span class="field-note">원천징수 합계 (국세)</span>
+              </div>
+              <div class="input-wrap">
+                <input id="ye-paid" class="input" type="text" inputmode="numeric" autocomplete="off" value="" placeholder="비우면 예상값 자동 적용">
+                <span class="unit">만원</span>
+              </div>
+              <p class="field-hint" id="ye-paid-hint">급여명세서의 ‘소득세’ 12개월 합계를 넣으면 더 정확해요.</p>
+            </div>
+
+            <div class="field">
+              <div class="field-row">
+                <label class="field-label" for="ye-dependents">부양가족 수</label>
+                <span class="field-note">본인 포함</span>
+              </div>
+              <div class="input-wrap">
+                <input id="ye-dependents" class="input" type="text" inputmode="numeric" autocomplete="off" value="1">
+                <span class="unit">명</span>
+              </div>
+              <div class="chips" role="group" aria-label="부양가족 수 빠른 선택">
+                <button type="button" class="chip js-ye-dependents" data-value="1">1명</button>
+                <button type="button" class="chip js-ye-dependents" data-value="2">2명</button>
+                <button type="button" class="chip js-ye-dependents" data-value="3">3명</button>
+                <button type="button" class="chip js-ye-dependents" data-value="4">4명</button>
+              </div>
+              <p class="field-hint">1명당 150만 원 기본공제 · 나이(20세 이하·60세 이상)와 연간 소득금액 100만 원 이하 요건이 필요해요.</p>
+            </div>
+
+            <div class="field-grid">
+              <div class="field">
+                <label class="field-label" for="ye-card">신용카드 사용액</label>
+                <div class="input-wrap">
+                  <input id="ye-card" class="input" type="text" inputmode="numeric" autocomplete="off" value="1,500">
+                  <span class="unit">만원</span>
+                </div>
+              </div>
+              <div class="field">
+                <label class="field-label" for="ye-debit">체크·현금영수증</label>
+                <div class="input-wrap">
+                  <input id="ye-debit" class="input" type="text" inputmode="numeric" autocomplete="off" value="500">
+                  <span class="unit">만원</span>
+                </div>
+              </div>
+            </div>
+            <p class="field-hint">총급여의 25%를 넘는 사용액부터 공제돼요 — <b>신용카드 15%</b>, <b>체크카드·현금영수증 30%</b>. 기본 한도는 총급여 7,000만 원 이하 300만 원, 초과 250만 원입니다(이 계산기는 자녀 수에 따른 한도 상향은 반영하지 않아요).</p>
+
+            <div class="field">
+              <div class="field-row">
+                <label class="field-label" for="ye-rent">월세 지출액</label>
+                <span class="field-note">연간 · 총급여 8,000만 원 이하</span>
+              </div>
+              <div class="input-wrap">
+                <input id="ye-rent" class="input" type="text" inputmode="numeric" autocomplete="off" value="" placeholder="0">
+                <span class="unit">만원</span>
+              </div>
+              <label class="check-row" for="ye-renthome">
+                <input type="checkbox" id="ye-renthome">
+                <span>무주택 세대주 요건 충족 (전입신고·임대차계약서·기준시가 4억 원 이하)</span>
+              </label>
+            </div>
+
+            <div class="field">
+              <div class="field-row">
+                <label class="field-label" for="ye-pension">연금저축·IRP 납입액</label>
+                <span class="field-note">연간 · 한도 900만 원</span>
+              </div>
+              <div class="input-wrap">
+                <input id="ye-pension" class="input" type="text" inputmode="numeric" autocomplete="off" value="" placeholder="0">
+                <span class="unit">만원</span>
+              </div>
+              <p class="field-hint">12월 31일까지 입금한 금액이 인정돼요 · 연금저축 단독은 600만 원까지.</p>
+            </div>
+
+            <div class="result" aria-live="polite">
+
+              <div class="result-hero" id="ye-hero">
+                <span class="result-hero-label" id="ye-hero-label">예상 환급액</span>
+                <strong class="result-hero-value"><span id="ye-hero-value">0</span><em>원</em></strong>
+                <span class="result-hero-sub" id="ye-hero-sub"></span>
+              </div>
+
+              <div class="result-note">
+                <b>지금 조건에서 환급을 더 받으려면</b><br>
+                <span id="ye-advice-main"></span><br>
+                <span id="ye-advice-sub"></span>
+              </div>
+
+              <div class="stats-grid">
+                <div class="stat">
+                  <span class="stat-label">결정세액 (국세)</span>
+                  <strong class="stat-value is-accent" id="ye-decided">0원</strong>
+                  <span class="stat-sub" id="ye-decided-sub"></span>
+                </div>
+                <div class="stat">
+                  <span class="stat-label">기납부 소득세</span>
+                  <strong class="stat-value" id="ye-paid-out">0원</strong>
+                  <span class="stat-sub" id="ye-paid-sub"></span>
+                </div>
+                <div class="stat">
+                  <span class="stat-label">과세표준</span>
+                  <strong class="stat-value" id="ye-base">0원</strong>
+                  <span class="stat-sub" id="ye-base-sub"></span>
+                </div>
+                <div class="stat">
+                  <span class="stat-label">적용 세율 구간</span>
+                  <strong class="stat-value" id="ye-rate">6%</strong>
+                  <span class="stat-sub" id="ye-rate-sub"></span>
+                </div>
+                <div class="stat">
+                  <span class="stat-label">카드 소득공제</span>
+                  <strong class="stat-value" id="ye-card-out">0원</strong>
+                  <span class="stat-sub" id="ye-card-sub"></span>
+                </div>
+                <div class="stat">
+                  <span class="stat-label">총 세액공제</span>
+                  <strong class="stat-value" id="ye-credit-out">0원</strong>
+                  <span class="stat-sub" id="ye-credit-sub"></span>
+                </div>
+              </div>
+
+              <details class="calc-details">
+                <summary>계산 과정 자세히 보기</summary>
+                <div class="details-body">
+                  <div class="table-wrap">
+                    <table class="data-table">
+                      <thead>
+                        <tr><th scope="col">항목</th><th scope="col">금액</th></tr>
+                      </thead>
+                      <tbody id="ye-table-body"></tbody>
+                    </table>
+                  </div>
+                  <p class="field-hint" id="ye-note-box"></p>
+                </div>
+              </details>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- [AdSense 자리] 승인 후 계산기 아래·관련 영상 위 여백에 광고 코드를 삽입할 수 있습니다. -->
+      <div class="related-video">
+        <span class="rv-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8ZM10 15V9l5 3-5 3Z"/></svg>
+        </span>
+        <div class="rv-body">
+          <span class="rv-label">함께 보면 좋은 영상 · 머니체크랩 2편</span>
+          <strong class="rv-title">광고❌ 2027년 연말정산, 13월의 월급 놓치기 쉬운 공제 &amp; 환급금 총정리</strong>
+          <p class="rv-desc">국세청 「2026년 연말정산 신고안내」(2026.12.16 기준)로 2026년 귀속 달라진 공제 7가지와 12월 31일 전에 챙길 세 가지를 정리한 본편입니다.</p>
+          <div class="rv-links">
+            <a class="rv-link rv-link--yt" href="https://youtu.be/MkaGO71Gj_U" target="_blank" rel="noopener noreferrer">본편 보기 ↗</a>
+            <a class="rv-link" href="https://www.youtube.com/@moneychecklab" target="_blank" rel="noopener noreferrer">머니체크랩 채널 ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-label="설명과 공식 출처">
+    <div class="container container--narrow">
+      <article class="article">
+
+        <h2>2027년 연말정산, 환급금은 이렇게 결정됩니다</h2>
+        <p>
+          회사는 매달 월급에서 소득세를 미리 떼어 냅니다. 이렇게 1년 동안 떼인 돈이 <strong>기납부세액</strong>이고,
+          1년치 소득과 공제를 모두 따져 계산한 진짜 세금이 <strong>결정세액</strong>입니다. 이 둘의 차이가 환급금입니다.
+          미리 낸 세금이 실제 세금보다 많으면 차액을 돌려받고(환급), 적으면 2월 급여에서 더 뗍니다(추가 납부).
+          공제를 아무리 많이 넣어도 결정세액이 0원 아래로 내려가지는 않으므로, 이미 낸 세금보다 많이 돌려받는 일은 없습니다.
+        </p>
+        <p>
+          2027년 1~2월에 정산하는 대상은 <strong>2026년 귀속 소득</strong>입니다. 2026년 12월 기준 국세청 안내에 따르면
+          1월 15일에 홈택스 연말정산 간소화 서비스가 열리고, 1월 15일부터 17일까지 조회되지 않는 의료비를 신고할 수 있습니다.
+          2월에 회사에 서류를 내고, 3월 10일까지 회사가 지급명세서를 제출하며, 환급금 법정 지급기한은 4월 9일입니다.
+        </p>
+
+        <div class="example-box">
+          <p class="example-title">계산 예시 · 총급여 5,000만 원 · 4인 가구 (영상 사례)</p>
+          <ul class="example-list">
+            <li><span>근로소득공제</span><b>1,225만 원</b></li>
+            <li><span>기본공제 (4인)</span><b>600만 원</b></li>
+            <li><span>국민연금·건강보험료</span><b>225만 원 + 180만 원</b></li>
+            <li><span>신용카드 1,800만 원 → 소득공제</span><b>82만 5,000원</b></li>
+            <li><span>과세표준</span><b>2,687만 5,000원</b></li>
+            <li><span>산출세액</span><b>277만 1,250원</b></li>
+            <li><span>근로소득·자녀·연금·보장성·월세 세액공제</span><b>294만 6,000원 → 결정세액 0원</b></li>
+          </ul>
+          <p class="example-note">같은 사람이 월세·연금저축·카드 공제를 빠뜨리면 결정세액이 155만 5,000원 남습니다. 같은 총급여라도 신고서에 적었는지에 따라 결과가 갈립니다. (영상 설명용 단순 예시)</p>
+        </div>
+
+        <h2>2026년 귀속, 달라지는 공제 — 놓치기 쉬운 것들</h2>
+        <ul>
+          <li><strong>신용카드 소득공제 한도</strong> — 기본 한도(총급여 7,000만 원 이하 300만 원, 초과 250만 원)에 자녀 수에 따라 한도가 올라갑니다. 총급여 7,000만 원 이하 기준 자녀 1명 350만 원, 2명 이상 400만 원까지 늘어납니다. 7,000만 원 초과자는 자녀 1명당 25만 원씩(최대 50만 원) 더해집니다. 총급여의 25%를 넘게 쓴 금액부터 공제되고, 공제율은 신용카드 15%, 체크카드·현금영수증 30%, 전통시장·대중교통 40%입니다.</li>
+          <li><strong>월세 세액공제</strong> — 총급여 8,000만 원 이하 무주택 세대주가 대상입니다. 공제율은 총급여 5,500만 원 이하 17%, 그 위는 15%이고, 한도는 연 1,000만 원(최대 170만 원, 지방소득세 포함 187만 원)입니다. 주소지가 다른 무주택 맞벌이 부부도 각각 받을 수 있고(부부 합산 1,000만 원), 3자녀 이상 가구는 대상 주택 면적이 85㎡에서 100㎡로 넓어졌습니다. 주거용 오피스텔과 고시원도 대상입니다.</li>
+          <li><strong>교육비 세액공제</strong> — 취학 전 아동과 초중고생은 1명당 300만 원, 대학생은 900만 원까지 공제율 15%가 적용됩니다. 9세 미만이나 초등 2학년 이하 자녀의 예능학원·체육시설 수강료도 올해부터 공제되고, 대학생 자녀의 소득요건이 폐지됐습니다. 대학원 교육비는 공제되지 않습니다.</li>
+          <li><strong>연금저축·IRP 세액공제</strong> — 연금저축과 퇴직연금(IRP)을 합해 연 900만 원까지입니다(연금저축 단독 600만 원). 총급여 5,500만 원 이하면 15%, 넘으면 12%(지방세 포함 16.5%·13.2%)가 적용되고, 12월 31일까지 납입해야 해당 연도 공제에 들어갑니다.</li>
+          <li><strong>고향사랑기부금</strong> — 20만 원을 기부하면 10만 원은 전액, 나머지 10만 원은 40%로 계산해 세액공제 14만 원을 받습니다. 12월 31일까지 기부해야 합니다.</li>
+          <li><strong>자녀세액공제·혼인·출생 공제</strong> — 자녀세액공제는 1명 25만 원, 2명 55만 원, 셋째부터 1명당 40만 원입니다. 올해 혼인신고를 했다면 50만 원, 자녀가 태어났다면 첫째 30만 원·둘째 50만 원·셋째부터 70만 원이 추가됩니다.</li>
+          <li><strong>그 밖에</strong> — 보육수당 비과세는 자녀 1인당 월 20만 원으로 늘었고, 국민성장펀드 소득공제가 새로 생겼으며 주택청약저축 공제는 2028년까지 연장됐습니다. 중소기업에 취업한 청년은 5년간 소득세의 90%(연 200만 원 한도)를 감면받습니다.</li>
+        </ul>
+        <p class="small text-muted">위 내용은 2026년 12월 16일 기준 국세청 「2026년 연말정산 신고안내」와 머니체크랩 2편에서 다룬 내용을 요약한 것입니다. 세부 요건과 적용 여부는 국세청 안내와 홈택스에서 확인하세요.</p>
+
+        <h2>12월 31일 전에 꼭 확인할 세 가지</h2>
+        <ul class="checklist">
+          <li><b>연금저축·IRP 납입</b> — 12월 31일까지 입금된 금액만 2026년 귀속 세액공제에 들어갑니다. 1월에 넣으면 2027년 몫이 됩니다.</li>
+          <li><b>카드 사용</b> — 12월 31일까지 쓴 금액이 올해 공제로 잡힙니다. 연말에 몰아 쓸 때는 신용카드보다 체크카드·현금영수증이 두 배 유리합니다. 결제 수단의 구성은 연중 언제든 바꿔 볼 수 있습니다.</li>
+          <li><b>월세</b> — 계약서와 계좌이체 내역으로 12월까지 낸 월세가 확정됩니다. 전입신고 주소와 계약서 주소가 같아야 하고, 확정일자는 필요 없습니다.</li>
+        </ul>
+        <p>
+          월세 세액공제 서류는 주민등록표등본(전입신고·계약서 주소 일치), 임대차계약증서 사본, 월세 지급 증빙 세 가지입니다.
+          회사에 제출하거나 홈택스 공제신고서 작성에서 기타자료첨부로 올릴 수 있습니다.
+        </p>
+
+        <h2>국세청이 꼽은 자주 하는 실수</h2>
+        <ul>
+          <li>맞벌이 부부가 자녀를 중복으로 공제하거나, 형제자매가 부모님을 각각 공제하는 경우</li>
+          <li>실손보험금을 의료비에서 빼지 않은 경우 — 의료비는 <strong>총급여의 3%를 넘는 금액</strong>만 공제되고(한도 700만 원, 본인·65세 이상·6세 이하·장애인은 한도 없음), 받은 실손보험금은 빼야 합니다.</li>
+          <li>대학원 교육비를 공제한 경우 — 대학원은 교육비 세액공제 대상이 아닙니다.</li>
+          <li>소득 요건을 넘는 부양가족을 공제한 경우 — 근로소득만 있으면 총급여 500만 원, 일반소득금액은 100만 원이 기준입니다.</li>
+          <li>확인되지 않은 자료를 그대로 신고한 경우 — 1월 15일부터 17일까지 조회되지 않는 의료비를 신고할 수 있습니다.</li>
+        </ul>
+        <p>잘못 공제하면 가산세가 붙고 5월 종합소득세로 다시 신고해야 할 수 있으니, 서류와 요건을 꼼꼼히 확인하세요.</p>
+
+        <h2>이 계산기가 반영한 것과 반영하지 않은 것</h2>
+        <p>
+          계산기는 근로소득공제, 국민연금(연금보험료) 공제, 기본공제(1인당 150만 원), 건강보험·노인장기요양·고용보험료
+          특별소득공제, 신용카드·체크카드 소득공제(총급여 25% 초과분, 기본 한도), 월세 세액공제, 연금계좌 세액공제,
+          근로소득세액공제, 6~45% 누진세율과 지방소득세 10%를 반영합니다. 특별소득공제와 월세 세액공제, 표준세액공제(13만 원)는
+          함께 받을 수 없어서 두 경우를 모두 계산해 <strong>결정세액이 낮은 쪽</strong>을 적용합니다.
+        </p>
+        <p>
+          반면 <strong>의료비·교육비·기부금·보장성보험료 세액공제, 주택자금·주택청약 공제, 자녀세액공제, 혼인·출생 공제,
+          중소기업 취업자 감면, 자녀 수에 따른 신용카드 한도 상향, 부양가족별 인적공제 요건</strong>은 넣지 않았습니다.
+          이 항목들이 있는 분은 실제 환급액이 계산 결과보다 클 수 있습니다. 4대보험료 실제 납부액과 기납부 소득세도
+          급여명세서 기준으로 직접 넣는 것이 가장 정확합니다.
+        </p>
+
+        <h2>공식 출처와 기준일</h2>
+        <ul class="source-list">
+          <li><b>국세청 「2026년 연말정산 신고안내」</b> (2026.12.16 기준) — 근로소득공제·세율표·세액공제·제출 일정 (<a href="https://www.nts.go.kr" target="_blank" rel="noopener noreferrer">nts.go.kr</a>)</li>
+          <li><b>국세청 홈택스</b> — 연말정산 간소화 서비스(2027.1.15 개통) · 연말정산 미리보기 (<a href="https://hometax.go.kr" target="_blank" rel="noopener noreferrer">hometax.go.kr</a>)</li>
+          <li><b>소득세법</b> 제47조(근로소득공제)·제55조(세율)·제59조(근로소득세액공제)·제127조(원천징수)</li>
+          <li><b>조세특례제한법</b> 제126조의2(연금계좌 세액공제)·제95조의2(월세 세액공제) 등</li>
+          <li><b>머니체크랩 2편</b> 「2027년 연말정산, 13월의 월급 놓치기 쉬운 공제 &amp; 환급금 총정리」 (2026.12.17 공개 · 국세청 자료 기준)</li>
+        </ul>
+
+        <!-- [AdSense 자리] 승인 후 아티클 하단에 광고 코드를 삽입할 수 있습니다. -->
+        <div class="disclaimer-box">
+          <strong>참고용 안내</strong> — 이 계산기는 2026년 귀속 연말정산(2027년 1~2월 정산) 기준의 간이 모의계산입니다.
+          실제 환급액은 회사가 제출하는 근로소득 지급명세서, 부양가족 인적공제 요건, 의료비·교육비·기부금 등 특별세액공제,
+          4대보험료 실제 납부액에 따라 달라집니다. 최종 금액은 국세청 홈택스 ‘연말정산 간소화 서비스’와 회사 인사팀 안내로 확인하세요.
+          이 사이트는 세무 대리나 특정 상품 가입 권유가 아닙니다.
+        </div>
+
+        <details class="faq">
+          <summary>기납부 소득세를 비워 두면 어떻게 계산되나요?</summary>
+          <p>카드·월세·연금 자료가 없다고 보고 계산한 예상 원천징수액을 자동으로 적용합니다. 급여명세서의 ‘소득세’ 12개월 합계를 직접 넣으면 더 정확합니다.</p>
+        </details>
+        <details class="faq">
+          <summary>결정세액이 0원인데 공제를 더 넣어야 하나요?</summary>
+          <p>세액공제는 비환급성이라 산출세액을 넘는 공제는 환급으로 이어지지 않습니다. 결정세액이 이미 0원이면 남은 한도는 내년 납입 계획에 쓰는 것이 좋습니다.</p>
+        </details>
+        <details class="faq">
+          <summary>월세 세액공제와 표준세액공제를 함께 받을 수 있나요?</summary>
+          <p>아니요. 특별소득공제(보험료)와 월세 세액공제를 적용하면 표준세액공제(13만 원)는 적용되지 않습니다. 계산기는 두 경우를 모두 계산해 결정세액이 낮은 쪽을 적용합니다.</p>
+        </details>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" aria-label="다른 무료 도구">
+    <div class="container container--narrow tool-crossnav">
+      <div class="section-head">
+        <span class="section-kicker">More Tools</span>
+        <h2 class="section-title">다른 무료 도구도 확인해 보세요</h2>
+      </div>
+      <div class="crossnav-grid">
+        <a class="crossnav-card" href="savings.html"><span><strong>적금·파킹통장 계산기</strong><span>세후 실수령액·실질 연이율</span></span><span class="arrow" aria-hidden="true">→</span></a>
+        <a class="crossnav-card" href="stock.html"><span><strong>주식 재무지표 자가진단</strong><span>PER·PBR·ROE·부채비율</span></span><span class="arrow" aria-hidden="true">→</span></a>
+        <a class="crossnav-card" href="supplement.html"><span><strong>영양제 상한선·궁합</strong><span>8가지 영양제 체크</span></span><span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="index.html" aria-label="체크랩 홈">
+        <span class="brand-mark" aria-hidden="true">✓</span>
+        <span class="brand-text"><strong>체크랩</strong><small>CHECKLAB</small></span>
+      </a>
+      <p>머니체크랩·건강체크랩 영상에서 다룬 숫자를 직접 계산해 보는 무료 도구 모음입니다. 모든 계산은 이용자의 브라우저에서만 이루어지며 입력값은 서버로 전송·저장되지 않습니다.</p>
+    </div>
+    <div>
+      <p class="footer-title">무료 도구</p>
+      <ul class="footer-links">
+        <li><a href="savings.html">적금·파킹통장 세후 실수령 계산기</a></li>
+        <li><a href="yearend.html">2027 연말정산 공제·환급금 체크기</a></li>
+        <li><a href="stock.html">주식 재무지표 자가진단기</a></li>
+        <li><a href="supplement.html">영양제 상한선·궁합 체크기</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-title">채널 · 안내</p>
+      <ul class="footer-links">
+        <li><a href="https://www.youtube.com/@moneychecklab" target="_blank" rel="noopener noreferrer">머니체크랩 ↗</a></li>
+        <li><a href="https://www.youtube.com/@healthchecklab_kr" target="_blank" rel="noopener noreferrer">건강체크랩 ↗</a></li>
+        <li><a href="about.html">사이트 소개</a></li>
+        <li><a href="privacy.html">개인정보처리방침</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© 2026 체크랩 CHECKLAB. 무료 참고용 도구이며 특정 상품·종목·제품의 가입·투자·복용을 권하지 않습니다.</p>
+    <p>기준일 2026-12-20 · 공식 자료 기반</p>
+  </div>
+</footer>
+
+<script src="assets/js/common.js" defer></script>
+<script src="assets/js/yearend.js" defer></script>
+</body>
+</html>

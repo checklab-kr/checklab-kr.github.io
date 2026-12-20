@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>영양제 1일 상한선·궁합 체크기 — 비타민C·비타민D·마그네슘 | 체크랩</title>
+  <meta name="description" content="비타민C·비타민D·마그네슘·아연·철분·칼슘·오메가3·유산균의 1일 용량을 넣으면 성인 상한섭취량(비타민C 2,000mg, 비타민D 100µg, 마그네슘 350mg, 아연 35mg, 철분 45mg, 칼슘 2,500mg) 초과 여부와 피해야 할 조합, 꿀조합을 판정합니다.">
+  <meta name="theme-color" content="#f4f6fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a1018" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <script>try{var t=localStorage.getItem('checklab-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+</head>
+<body class="theme-health">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="체크랩 홈">
+      <span class="brand-mark" aria-hidden="true">✓</span>
+      <span class="brand-text"><strong>체크랩</strong><small>CHECKLAB</small></span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="index.html">홈</a>
+      <a href="savings.html">적금·파킹</a>
+      <a href="yearend.html">연말정산</a>
+      <a href="stock.html">주식 지표</a>
+      <a href="supplement.html" aria-current="page">영양제</a>
+      <a href="about.html">소개</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="다크 모드로 전환" aria-pressed="false">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="현재 위치">
+        <a href="index.html">홈</a><span aria-hidden="true">/</span><span aria-current="page">영양제 상한선·궁합 체크기</span>
+      </nav>
+      <h1 class="page-title">영양제 1일 상한선·<br>궁합 체크기</h1>
+      <p class="page-lead">
+        영양제 네 통을 아침에 한꺼번에 드시는 분이 많습니다. 섭취 중인 영양제와 1일 용량을 넣으면
+        성인 상한섭취량 초과 여부와 피해야 할 조합, 꿀조합을 자동으로 판정해 드립니다.
+      </p>
+      <div class="page-tags">
+        <span class="pill">건강체크랩 1·3편 연동</span>
+        <span class="pill pill--outline">성인 19세 이상 기준</span>
+        <span class="pill pill--outline">2025 한국인 영양소 섭취기준</span>
+        <span class="pill pill--outline">특정 제품 추천 아님</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="tool-section" aria-label="영양제 상한선·궁합 체크기">
+    <div class="container">
+      <div class="calc-card">
+        <header class="calc-head">
+          <span class="pill">건강체크랩 1편 · 3편 · 기준일 2026.12.20</span>
+          <h2 class="calc-title">영양제 1일 상한선·궁합 체크기</h2>
+          <p class="calc-desc">섭취 중인 영양제를 체크하고 제품 라벨의 1일 섭취량을 입력하세요. 입력값은 브라우저에서만 계산되며 저장되지 않습니다.</p>
+        </header>
+
+        <div class="calc-body">
+
+          <div class="field">
+            <div class="field-row">
+              <span class="field-label" id="sp-list-label">섭취 중인 영양제와 1일 용량</span>
+              <span class="field-note">성인 기준 · 여러 제품은 합산</span>
+            </div>
+            <div class="supp-list" id="sp-list" role="group" aria-labelledby="sp-list-label"></div>
+            <div class="tier-actions">
+              <button type="button" class="btn btn--small" id="sp-example">영상 사례 예시 채우기</button>
+              <button type="button" class="btn btn--small btn--ghost" id="sp-reset">모두 비우기</button>
+            </div>
+            <p class="field-hint">예를 들어 종합비타민 100mg + 비타민C 1,000mg + 이뮨 500mg을 먹는다면 비타민C 합계 1,600mg을 넣으세요. 상한섭취량은 보충제만이 아니라 <b>식품을 포함한 하루 합계</b> 기준인 영양소가 있습니다.</p>
+          </div>
+
+          <div class="habit-box">
+            <p class="habit-title">평소 습관 (철분제와 상호작용)</p>
+            <div class="habit-row">
+              <label class="check-row" for="sp-habit-caffeine">
+                <input type="checkbox" id="sp-habit-caffeine">
+                <span>커피·녹차·홍차를 자주 마셔요</span>
+              </label>
+              <label class="check-row" for="sp-habit-dairy">
+                <input type="checkbox" id="sp-habit-dairy">
+                <span>우유·유제품을 자주 먹어요</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="result" aria-live="polite">
+            <div class="result-hero" id="sp-hero">
+              <span class="result-hero-label">상한·궁합 판정 요약</span>
+              <strong class="result-hero-value" style="font-size:clamp(25px,7vw,34px)"><span id="sp-summary-value">영양제를 선택하세요</span></strong>
+              <span class="result-hero-sub" id="sp-summary-sub"></span>
+            </div>
+
+            <div class="stats-grid stats-grid--4">
+              <div class="stat">
+                <span class="stat-label">선택한 영양제</span>
+                <strong class="stat-value" id="sp-count-selected">0</strong>
+                <span class="stat-sub">가지</span>
+              </div>
+              <div class="stat">
+                <span class="stat-label">상한 초과</span>
+                <strong class="stat-value is-danger" id="sp-count-over">0</strong>
+                <span class="stat-sub">성인 상한 기준</span>
+              </div>
+              <div class="stat">
+                <span class="stat-label">주의 조합</span>
+                <strong class="stat-value is-warn" id="sp-count-caution">0</strong>
+                <span class="stat-sub">피하거나 간격 필요</span>
+              </div>
+              <div class="stat">
+                <span class="stat-label">꿀조합</span>
+                <strong class="stat-value is-ok" id="sp-count-good">0</strong>
+                <span class="stat-sub">함께 먹으면 도움</span>
+              </div>
+            </div>
+
+            <p class="alert-section-title">상한·조합 판정</p>
+            <div class="alert-list" id="sp-alerts"></div>
+
+            <p class="alert-section-title">하루 배치 예시</p>
+            <div class="schedule" id="sp-schedule"></div>
+
+            <p class="result-note">
+              상한섭취량은 건강한 <b>성인(19세 이상)</b> 기준입니다. 임신·수유부, 어린이·청소년, 기저질환자, 약을 드시는 분은 기준이 달라질 수 있으니
+              복용 전 약사·의사와 상의하세요. 이 체크기는 특정 제품이나 브랜드를 권하지 않습니다.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- [AdSense 자리] 승인 후 계산기 아래·관련 영상 위 여백에 광고 코드를 삽입할 수 있습니다. -->
+      <div class="related-video">
+        <span class="rv-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8ZM10 15V9l5 3-5 3Z"/></svg>
+        </span>
+        <div class="rv-body">
+          <span class="rv-label">함께 보면 좋은 영상 · 건강체크랩 1편 · 3편</span>
+          <strong class="rv-title">4대 영양제 섭취 시간 &amp; 궁합 총정리 · 비타민C 메가도스, 진짜 효과 있을까?</strong>
+          <p class="rv-desc">1편에서는 철분·칼슘·아연·마그네슘·비타민D·오메가3·유산균의 상한섭취량과 조합을, 3편에서는 비타민C 2,000mg 상한과 흡수율·신장결석·감기 연구를 공식 자료로 확인합니다.</p>
+          <div class="rv-links">
+            <a class="rv-link rv-link--yt" href="https://youtu.be/zIOs19P70mA" target="_blank" rel="noopener noreferrer">1편 4대 영양제 궁합 ↗</a>
+            <a class="rv-link rv-link--yt" href="https://youtu.be/IuDkJjJ7L5g" target="_blank" rel="noopener noreferrer">3편 비타민C 메가도스 ↗</a>
+            <a class="rv-link" href="https://www.youtube.com/@healthchecklab_kr" target="_blank" rel="noopener noreferrer">건강체크랩 채널 ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-label="설명과 공식 출처">
+    <div class="container container--narrow">
+      <article class="article">
+
+        <h2>상한섭취량이란 — 넘지 않아야 하는 하루 선</h2>
+        <p>
+          <strong>상한섭취량(UL)</strong>은 건강한 사람이 해당 영양소를 매일 섭취해도 유해 영향이 나타나지 않는다고
+          판단되는 하루 최고 섭취량입니다. 권장섭취량이 ‘이만큼 먹으면 좋다’는 목표라면, 상한섭취량은 ‘이 선은 넘지 말자’는
+          안전 기준입니다. 보건복지부·한국영양학회 「2025 한국인 영양소 섭취기준」의 성인 기준은 아래와 같습니다.
+        </p>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <caption>성인(19세 이상) 상한섭취량 · 보건복지부·한국영양학회 「2025 한국인 영양소 섭취기준」 · NIH ODS</caption>
+            <thead>
+              <tr><th scope="col">영양소</th><th scope="col">성인 상한섭취량</th><th scope="col">기준 메모</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>비타민C</td><td>2,000 mg</td><td>식품 + 보충제 합계 · 1,000mg 이상에서 위장장애 가능</td></tr>
+              <tr><td>비타민D</td><td>100 µg (4,000 IU)</td><td>식품 + 보충제 합계 · 1µg = 40 IU</td></tr>
+              <tr><td>마그네슘</td><td>350 mg</td><td>보충제·의약품만 (식품 제외) · 설사·복부 경련</td></tr>
+              <tr><td>아연</td><td>35 mg</td><td>식품 외 급원 기준 · 장기 과다 시 구리 결핍</td></tr>
+              <tr><td>철분</td><td>45 mg</td><td>모든 급원 합계 · 과다 시 위장 장애</td></tr>
+              <tr><td>칼슘</td><td>2,500 mg</td><td>식품 + 보충제 합계 · 변비·신장결석 위험</td></tr>
+              <tr><td>오메가3</td><td>상한 없음</td><td>식약처 인정 1일 EPA+DHA 0.5~2 g · FDA 하루 5 g 초과 주의</td></tr>
+              <tr><td>유산균</td><td>상한 없음</td><td>생균수 1억 CFU 이상인지 확인 · 매일 같은 시간</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout">
+          <strong>상한이 없다고 많이 먹어도 안전하다는 뜻은 아닙니다.</strong> 오메가3는 상한이 따로 없지만 식약처가 인정한
+          1일 섭취량은 EPA+DHA 합으로 0.5~2g이고, 미국 FDA는 하루 5g을 넘기지 말라고 안내합니다. 항응고제·항혈소판제를
+          복용 중이면 고용량 오메가3는 출혈 위험을 키울 수 있어 전문가 상담이 필요합니다.
+        </div>
+
+        <h2>같이 먹으면 피해야 할 조합</h2>
+        <ul>
+          <li><strong>철분 + 칼슘</strong> — 칼슘이 철분 흡수를 방해할 수 있습니다. 미국 NIH 보충제국은 하루 중 다른 시간에 드시라고 안내하고,
+            약국에서는 2시간 이상 간격을 권합니다. 우유·요구르트·치즈 같은 유제품도 같은 이유로 시간을 띄우세요. 철분을 아침에 드신다면 칼슘제와 유제품은 점심·저녁으로 옮기면 됩니다.</li>
+          <li><strong>철분 + 커피·녹차·홍차</strong> — 탄닌과 카페인이 철분과 결합하면 흡수가 크게 줄어듭니다. 식약처는 철분제를 카페인이 든 음료와 함께 먹지 않도록 권고하고,
+            대한약사회 복약지도에도 녹차·홍차·커피·우유·유제품은 복용 전후를 피하라고 안내돼 있습니다. 철분제는 물과 함께, 커피는 2시간 뒤에 드세요.</li>
+          <li><strong>고함량 아연 + 철분</strong> — 철분과 아연은 장에서 같은 운반 단백질을 두고 경쟁합니다. 철분을 많이 먹으면 아연 흡수가 줄고,
+            아연을 오래 많이 먹으면 구리 부족과 면역력 저하가 생길 수 있습니다. 아주 높은 아연은 마그네슘 흡수까지 떨어뜨립니다.
+            감기철이라고 아연을 몇 주씩 고함량으로 드신다면 철분제와 시간을 나누고, 고함량은 기간을 정해 두고 끝나면 쉬세요.</li>
+        </ul>
+        <p>
+          “같이 먹으면 흡수율 0%”라는 말은 과장입니다. 공식 자료 어디에도 0%라고 단정한 문장은 없고, 표현은
+          <strong>“흡수를 방해할 수 있다”, “감소시킬 수 있다”</strong>입니다. 다만 탄닌이 든 차와 함께 마시면 철분 흡수가 크게 줄었다는 연구들은 있어,
+          같이 먹지 않는 것이 가장 안전합니다.
+        </p>
+        <p>
+          <strong>유산균은 무조건 공복</strong>이라는 말도 공식 자료에는 없습니다. 식약처의 프로바이오틱스 주의사항은 시각이 아니라
+          대상과 병용입니다. 항생제와 함께 먹으면 효과가 줄 수 있고, 면역억제제를 드시는 분은 감염 위험이 있어 전문가와 상담해야 합니다.
+          제품에 적힌 섭취 방법을 지키고 매일 같은 시간에 드시는 것이 가장 중요합니다.
+        </p>
+
+        <h2>같이 먹으면 좋은 조합</h2>
+        <ul>
+          <li><strong>철분 + 비타민C</strong> — 비타민C는 철분 흡수를 돕습니다. 약사 복약지도에는 비타민C 200mg 이상과 함께 먹으면 철분 흡수가 늘어난다고 적혀 있습니다.</li>
+          <li><strong>칼슘 + 비타민D</strong> — 비타민D는 장에서 칼슘 흡수를 촉진합니다. 질병관리청도 칼슘은 비타민D와 함께 섭취하면 효과적이라고 안내합니다.</li>
+          <li><strong>비타민D + 오메가3</strong> — 둘 다 지용성이라 지방이 있는 식사와 함께 드시면 흡수에 유리합니다. 오메가3는 공복에 드시면 비린내가 올라오거나 속이 불편할 수 있어 식후가 편합니다.</li>
+        </ul>
+
+        <h2>비타민C 메가도스 — 상한 2,000mg과 흡수율</h2>
+        <p>
+          비타민C의 성인 권장섭취량은 하루 100mg, 상한섭취량은 2,000mg입니다. 흡수율은 30~180mg 구간에서 70~90%이지만
+          1,000mg 이상에서는 50% 아래로 떨어집니다. 100mg 80%, 200mg 72%, 500mg 63%, 1,250mg 46%로 측정된 연구도 있습니다(Levine 2011).
+          100mg 이상에서는 혈중 농도가 70~80 µmol/L 부근에서 정체되고 400mg 복용 시 혈장·혈구가 포화됩니다.
+        </p>
+        <p>
+          감기 예방 효과도 일반인과 특수군이 다릅니다. 코크란 리뷰(2013)에서 일반인 10,708명을 분석한 결과 감기 발생 위험은
+          0.97배로 예방 효과가 없었고, 마라톤·스키·극지 훈련 군인 598명을 다룬 5편에서만 감기 발생이 52% 감소했습니다.
+          발병 후 고용량으로 먹는 치료 효과도 일관되지 않습니다. 식약처가 인정한 기능성은 결합조직 형성·기능 유지, 철의 흡수, 항산화
+          세 가지이며, 일일섭취량은 30~1,000mg입니다(고시 제2026-43호).
+        </p>
+        <p>
+          1,000mg 이상에서는 개인차 있게 설사·복통·구역이 생길 수 있고, 신장질환·고옥살산뇨증·결석 병력, 혈색소침착증, G6PD 결핍이 있으면
+          고용량을 피해야 합니다. 정맥 비타민C는 패혈증 중환자 872명 연구에서 28일 사망·지속 장기부전이 44.5%로 위약군 38.5%보다 높았고,
+          FDA는 암 치료 용도로 승인한 적이 없습니다.
+        </p>
+
+        <h2>약을 드신다면 영양제보다 먼저 확인하세요</h2>
+        <ul>
+          <li><strong>갑상선 호르몬제</strong> — 칼슘·철분·마그네슘이 약 흡수를 떨어뜨립니다. 4시간 이상 띄우는 것이 일반적입니다.</li>
+          <li><strong>항응고제·항혈소판제</strong> — 오메가3를 고용량으로 함께 복용하면 출혈 위험이 커질 수 있어 전문가와 상의하세요.</li>
+          <li><strong>테트라사이클린·퀴놀론 계열 항생제</strong> — 칼슘·마그네슘·철분·아연과 만나면 흡수가 막히니 시간을 분리하세요.</li>
+          <li><strong>위산 억제제</strong> — 오래 복용하면 비타민B12와 마그네슘이 부족해질 수 있습니다.</li>
+          <li><strong>유산균 + 항생제</strong> — 함께 먹으면 유산균 효과가 줄 수 있고, 면역억제제를 드시는 분은 전문가와 상담하세요.</li>
+        </ul>
+        <p>약 봉투와 영양제를 들고 약국에서 함께 확인받는 것이 가장 확실합니다.</p>
+
+        <h2>이 체크기가 반영한 것과 한계</h2>
+        <p>
+          체크기는 입력한 1일 용량을 성인 상한섭취량과 비교하고, 6가지 성분(비타민C·비타민D·마그네슘·아연·철분·칼슘)의 상한 초과,
+          오메가3의 식약처 인정량·FDA 상한, 그리고 공식 자료에서 확인된 조합(철분+칼슘, 철분+커피·차, 고함량 아연+철분,
+          철분+비타민C, 칼슘+비타민D, 비타민D+오메가3)을 판정합니다.
+        </p>
+        <p>
+          반영하지 않은 것은 식품으로 섭취한 양(비타민C·비타민D·칼슘 등은 식품 포함 합계 기준), 제품별 흡수율·제형 차이,
+          어린이·임신·수유부 기준, 개인의 질환과 복용 중인 약의 상호작용 전체입니다. 상한의 80% 이상이면 ‘주의’로 표시하지만
+          이는 안내용 기준입니다. 증상이 있거나 고함량을 새로 시작하기 전에는 전문가와 상의하세요.
+        </p>
+
+        <h2>공식 출처와 기준일</h2>
+        <ul class="source-list">
+          <li><b>보건복지부·한국영양학회</b> 「2025 한국인 영양소 섭취기준」 (2025.12.31 배포, 정오표 2026.3.16) (<a href="https://www.kns.or.kr" target="_blank" rel="noopener noreferrer">kns.or.kr</a>, <a href="https://www.mohw.go.kr" target="_blank" rel="noopener noreferrer">mohw.go.kr</a>)</li>
+          <li><b>식품의약품안전처</b> 「건강기능식품의 기준 및 규격」 고시 제2026-43호(2026.6.11 시행) · 건강기능식품 병용섭취 정보 · 식품안전나라 (<a href="https://www.mfds.go.kr" target="_blank" rel="noopener noreferrer">mfds.go.kr</a>, <a href="https://www.foodsafetykorea.go.kr" target="_blank" rel="noopener noreferrer">foodsafetykorea.go.kr</a>)</li>
+          <li><b>질병관리청 국가건강정보포털</b> 「영양제」 (2026.5.26 업데이트) (<a href="https://health.kdca.go.kr" target="_blank" rel="noopener noreferrer">health.kdca.go.kr</a>)</li>
+          <li><b>미국 국립보건원(NIH) ODS</b> — Vitamin C Fact Sheet(2025.7.31), Iron Fact Sheet(2023.8.17), Zinc·Magnesium·Vitamin D·Calcium Fact Sheets (<a href="https://ods.od.nih.gov" target="_blank" rel="noopener noreferrer">ods.od.nih.gov</a>)</li>
+          <li><b>대한약사회</b> 복약지도 — 철분제·미네랄·유산균 병용 안내 (<a href="https://www.kpanet.or.kr" target="_blank" rel="noopener noreferrer">kpanet.or.kr</a>)</li>
+          <li><b>동료 심사 논문·임상</b> — Cochrane Database Syst Rev 2013(CD000980, Hemilä &amp; Chalker), Hemilä &amp; Chalker 2023 BMC Public Health, Levine 2011 Adv Nutr, Ferraro 2015 Am J Kidney Dis, Lamontagne 2022 N Engl J Med(LOVIT)</li>
+          <li><b>건강체크랩</b> 1편 「4대 영양제 섭취 시간 &amp; 궁합」(2026.12.17 기준) · 3편 「비타민C 메가도스」(2026.12.20 기준)</li>
+        </ul>
+
+        <!-- [AdSense 자리] 승인 후 아티클 하단에 광고 코드를 삽입할 수 있습니다. -->
+        <div class="disclaimer-box">
+          <strong>일반 건강 정보</strong> — 이 체크기와 글은 공식 자료와 동료 심사 논문을 바탕으로 정리한 일반 건강 정보입니다.
+          개인의 건강 상태와 복용 중인 약에 따라 달라질 수 있으니, 고함량 영양제를 새로 시작하시거나 기저질환이 있는 경우
+          의사·약사와 꼭 상의해 주세요. 특정 제품이나 브랜드를 권하지 않습니다.
+        </div>
+
+        <details class="faq">
+          <summary>비타민D 4,000 IU는 몇 µg인가요?</summary>
+          <p>비타민D는 1µg = 40 IU입니다. 성인 상한 100µg은 4,000 IU에 해당합니다. 계산기에 µg을 넣으면 IU 환산값도 함께 표시됩니다.</p>
+        </details>
+        <details class="faq">
+          <summary>마그네슘 상한 350mg은 식품도 포함인가요?</summary>
+          <p>아니요. 마그네슘 상한 350mg은 보충제와 의약품으로 섭취하는 양만 따진 기준입니다. 식품으로 먹는 마그네슘은 포함하지 않습니다.</p>
+        </details>
+        <details class="faq">
+          <summary>철분제를 커피와 함께 먹으면 정말 흡수가 0%가 되나요?</summary>
+          <p>0%는 과장입니다. 공식 자료의 표현은 ‘흡수를 방해할 수 있다·감소시킬 수 있다’입니다. 다만 탄닌이 든 차와 함께 마시면 철분 흡수가 크게 줄었다는 연구들이 있어 물과 함께 먹고 커피·차는 2시간 뒤에 드시는 것이 좋습니다.</p>
+        </details>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" aria-label="다른 무료 도구">
+    <div class="container container--narrow tool-crossnav">
+      <div class="section-head">
+        <span class="section-kicker">More Tools</span>
+        <h2 class="section-title">다른 무료 도구도 확인해 보세요</h2>
+      </div>
+      <div class="crossnav-grid">
+        <a class="crossnav-card" href="savings.html"><span><strong>적금·파킹통장 계산기</strong><span>세후 실수령액·실질 연이율</span></span><span class="arrow" aria-hidden="true">→</span></a>
+        <a class="crossnav-card" href="yearend.html"><span><strong>2027 연말정산 체크기</strong><span>예상 환급액 계산</span></span><span class="arrow" aria-hidden="true">→</span></a>
+        <a class="crossnav-card" href="stock.html"><span><strong>주식 재무지표 자가진단</strong><span>PER·PBR·ROE·부채비율</span></span><span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="index.html" aria-label="체크랩 홈">
+        <span class="brand-mark" aria-hidden="true">✓</span>
+        <span class="brand-text"><strong>체크랩</strong><small>CHECKLAB</small></span>
+      </a>
+      <p>머니체크랩·건강체크랩 영상에서 다룬 숫자를 직접 계산해 보는 무료 도구 모음입니다. 모든 계산은 이용자의 브라우저에서만 이루어지며 입력값은 서버로 전송·저장되지 않습니다.</p>
+    </div>
+    <div>
+      <p class="footer-title">무료 도구</p>
+      <ul class="footer-links">
+        <li><a href="savings.html">적금·파킹통장 세후 실수령 계산기</a></li>
+        <li><a href="yearend.html">2027 연말정산 공제·환급금 체크기</a></li>
+        <li><a href="stock.html">주식 재무지표 자가진단기</a></li>
+        <li><a href="supplement.html">영양제 상한선·궁합 체크기</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-title">채널 · 안내</p>
+      <ul class="footer-links">
+        <li><a href="https://www.youtube.com/@moneychecklab" target="_blank" rel="noopener noreferrer">머니체크랩 ↗</a></li>
+        <li><a href="https://www.youtube.com/@healthchecklab_kr" target="_blank" rel="noopener noreferrer">건강체크랩 ↗</a></li>
+        <li><a href="about.html">사이트 소개</a></li>
+        <li><a href="privacy.html">개인정보처리방침</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© 2026 체크랩 CHECKLAB. 무료 참고용 도구이며 특정 상품·종목·제품의 가입·투자·복용을 권하지 않습니다.</p>
+    <p>기준일 2026-12-20 · 공식 자료 기반</p>
+  </div>
+</footer>
+
+<script src="assets/js/common.js" defer></script>
+<script src="assets/js/supplement.js" defer></script>
+</body>
+</html>
