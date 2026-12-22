@@ -11,7 +11,7 @@
 | `savings.html` | 적금·파킹통장 세후 실수령 계산기 (머니체크랩 1편 `VWSyGxejrlQ`) |
 | `yearend.html` | 2027 연말정산 공제·환급금 체크기 (머니체크랩 2편 `MkaGO71Gj_U`) |
 | `stock.html` | 주식 재무지표(PER·PBR·ROE·부채비율) 자가진단기 (주식 기초 1/4편 `YhWInfg6xh0`) |
-| `supplement.html` | 영양제 1일 상한선·궁합 체크기 (건강체크랩 1편 `zIOs19P70mA`, 3편 `IuDkJjJ7L5g`) |
+| `supplement.html` | 영양제 1일 상한선·궁합 체크기 (건강체크랩 1편 `zIOs19P70mA`, 3편 `IuDkJjJ7L5g`, 4편 마그네슘 `X9a_llyBId4`) |
 | `about.html` | 사이트 소개·편집 원칙·면책 |
 | `privacy.html` | 개인정보처리방침 |
 | `404.html` | GitHub Pages 404 페이지 |
