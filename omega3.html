@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>오메가3 EPA+DHA 합산 체크기 — 표시 총 함량·순도·TOTOX | 체크랩</title>
+  <meta name="description" content="오메가3 라벨의 1회분 표시 총 함량과 EPA·DHA 함량, 하루 섭취 횟수를 넣으면 실제 EPA+DHA 합, 순도(%), 식약처 인정 하루 섭취량(0.5~2g) 대비 위치를 바로 계산합니다. 가공 형태(rTG·TG·EE) 참고 팁과 TOTOX(GOED 자율 기준 26 이하) 안내 포함.">
+  <meta name="theme-color" content="#f4f6fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a1018" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <script>try{var t=localStorage.getItem('checklab-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+</head>
+<body class="theme-health">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="체크랩 홈">
+      <span class="brand-mark" aria-hidden="true">✓</span>
+      <span class="brand-text"><strong>체크랩</strong><small>CHECKLAB</small></span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="index.html">홈</a>
+      <a href="savings.html">적금·파킹</a>
+      <a href="yearend.html">연말정산</a>
+      <a href="stock.html">주식 지표</a>
+      <a href="supplement.html">영양제</a>
+      <a href="omega3.html" aria-current="page">오메가3</a>
+      <a href="about.html">소개</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="다크 모드로 전환" aria-pressed="false">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="현재 위치">
+        <a href="index.html">홈</a><span aria-hidden="true">/</span><span aria-current="page">오메가3 EPA+DHA 합산 체크기</span>
+      </nav>
+      <h1 class="page-title">오메가3 EPA+DHA<br>합산 체크기</h1>
+      <p class="page-lead">
+        포장 앞면의 “오메가3 1,000mg”과 실제 핵심 성분인 EPA+DHA의 합은 다릅니다.
+        라벨의 1회분 표시 총 함량과 EPA·DHA 함량을 넣으면 실제 EPA+DHA 합, 순도(%), 식약처 인정 하루 섭취량(0.5~2 g) 대비 위치를 바로 계산합니다.
+      </p>
+      <div class="page-tags">
+        <span class="pill">건강체크랩 5편 연동</span>
+        <span class="pill pill--outline">식약처 인정 하루 0.5~2 g 기준</span>
+        <span class="pill pill--outline">2025 한국인 영양소 섭취기준</span>
+        <span class="pill pill--outline">특정 제품 추천 아님</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="tool-section" aria-label="오메가3 EPA+DHA 합산 체크기">
+    <div class="container">
+      <div class="calc-card">
+        <header class="calc-head">
+          <span class="pill">건강체크랩 5편 · 기준일 2026.12.25</span>
+          <h2 class="calc-title">오메가3 EPA+DHA 합산 체크기</h2>
+          <p class="calc-desc">제품 라벨의 1회분 표시 총 함량과 EPA·DHA 함량, 하루 섭취 횟수를 입력하세요. 입력값은 브라우저에서만 계산되며 저장되지 않습니다.</p>
+        </header>
+
+        <div class="calc-body">
+
+          <div class="field-grid">
+            <div class="field">
+              <div class="field-row">
+                <label class="field-label" for="o3-total">1회분 표시 총 함량</label>
+                <span class="field-note">1정·1캡슐 기준</span>
+              </div>
+              <div class="input-wrap">
+                <input class="input" id="o3-total" type="text" inputmode="decimal" autocomplete="off" placeholder="예: 1000" aria-describedby="o3-total-hint">
+                <span class="unit">mg</span>
+              </div>
+              <p class="field-hint" id="o3-total-hint">포장 앞면의 “오메가3 1,000mg”처럼 적힌 <b>총 함량</b></p>
+            </div>
+
+            <div class="field">
+              <div class="field-row">
+                <label class="field-label" for="o3-epa">EPA 함량</label>
+                <span class="field-note">1회분 기준</span>
+              </div>
+              <div class="input-wrap">
+                <input class="input" id="o3-epa" type="text" inputmode="decimal" autocomplete="off" placeholder="예: 360" aria-describedby="o3-epa-hint">
+                <span class="unit">mg</span>
+              </div>
+              <p class="field-hint" id="o3-epa-hint">기능정보 또는 영양정보의 <b>EPA</b></p>
+            </div>
+
+            <div class="field">
+              <div class="field-row">
+                <label class="field-label" for="o3-dha">DHA 함량</label>
+                <span class="field-note">1회분 기준</span>
+              </div>
+              <div class="input-wrap">
+                <input class="input" id="o3-dha" type="text" inputmode="decimal" autocomplete="off" placeholder="예: 240" aria-describedby="o3-dha-hint">
+                <span class="unit">mg</span>
+              </div>
+              <p class="field-hint" id="o3-dha-hint">기능정보 또는 영양정보의 <b>DHA</b></p>
+            </div>
+
+            <div class="field">
+              <div class="field-row">
+                <label class="field-label" for="o3-times">하루 섭취 횟수</label>
+                <span class="field-note">기본 1회</span>
+              </div>
+              <div class="input-wrap">
+                <input class="input" id="o3-times" type="text" inputmode="numeric" autocomplete="off" value="1" placeholder="1" aria-describedby="o3-times-hint">
+                <span class="unit">회 / 일</span>
+              </div>
+              <p class="field-hint" id="o3-times-hint">1일 섭취량 = 1회분 × <b>하루 섭취 횟수</b></p>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-row">
+              <span class="field-label" id="o3-form-label">가공 형태</span>
+              <span class="field-note">선택 · 라벨에 없으면 모름</span>
+            </div>
+            <div class="segmented" role="group" aria-labelledby="o3-form-label" id="o3-form">
+              <button type="button" class="seg-btn is-active" data-o3-form="unknown" aria-pressed="true">모름</button>
+              <button type="button" class="seg-btn" data-o3-form="rtg" aria-pressed="false">rTG</button>
+              <button type="button" class="seg-btn" data-o3-form="tg" aria-pressed="false">TG</button>
+              <button type="button" class="seg-btn" data-o3-form="ee" aria-pressed="false">EE</button>
+            </div>
+            <p class="field-hint">rTG·TG·EE 차이는 흡수 연구 참고용 팁으로만 보여 드립니다.</p>
+          </div>
+
+          <div class="field">
+            <div class="field-row">
+              <label class="field-label" for="o3-totox">TOTOX 수치</label>
+              <span class="field-note">선택 · 모르면 비워 두세요</span>
+            </div>
+            <div class="input-wrap">
+              <input class="input" id="o3-totox" type="text" inputmode="decimal" autocomplete="off" placeholder="예: 15" aria-describedby="o3-totox-hint">
+            </div>
+            <p class="field-hint" id="o3-totox-hint">TOTOX = 2×과산화물가(PV) + 아니시딘가(p-AV). 제품 시험 성적에 표기된 값이 있을 때만 입력하세요.</p>
+          </div>
+
+          <div class="tier-actions">
+            <button type="button" class="btn btn--small" id="o3-example">예시 값 채우기 (총 1,000 · EPA 360 · DHA 240)</button>
+            <button type="button" class="btn btn--small btn--ghost" id="o3-reset">모두 비우기</button>
+          </div>
+
+          <div class="result" aria-live="polite">
+            <div class="result-hero result-hero--muted" id="o3-hero">
+              <span class="result-hero-label">하루 기준 EPA+DHA 합</span>
+              <strong class="result-hero-value" id="o3-hero-value">함량을 입력하세요</strong>
+              <span class="result-hero-sub" id="o3-hero-sub">라벨의 1회분 표시 총 함량과 EPA·DHA 함량을 넣으면 실제 핵심 성분 합과 순도를 계산합니다.</span>
+            </div>
+
+            <div class="stats-grid stats-grid--4">
+              <div class="stat">
+                <span class="stat-label">1회분 표시 총 함량</span>
+                <strong class="stat-value" id="o3-stat-total">—</strong>
+                <span class="stat-sub">라벨 표기 기준</span>
+              </div>
+              <div class="stat">
+                <span class="stat-label">1회분 EPA+DHA 합</span>
+                <strong class="stat-value is-accent" id="o3-stat-sum">—</strong>
+                <span class="stat-sub" id="o3-stat-ratio">EPA · DHA</span>
+              </div>
+              <div class="stat">
+                <span class="stat-label">순도</span>
+                <strong class="stat-value" id="o3-stat-purity">—</strong>
+                <span class="stat-sub" id="o3-stat-purity-sub">표시 총 함량을 입력하세요</span>
+              </div>
+              <div class="stat">
+                <span class="stat-label">식약처 기준</span>
+                <strong class="stat-value" id="o3-stat-status">—</strong>
+                <span class="stat-sub" id="o3-stat-status-sub">하루 EPA+DHA 0.5~2 g</span>
+              </div>
+            </div>
+
+            <div class="compare-box o3-compare hidden" id="o3-compare">
+              <p class="compare-title">총 함량 착시 확인 — 1회분 표시 총 함량 대비 실제 성분</p>
+              <div class="bar-row">
+                <span class="bar-label">표시 총 함량</span>
+                <div class="bar-track"><div class="bar-fill bar-fill--avg" id="o3-bar-total" style="width:100%"></div></div>
+                <span class="bar-value" id="o3-bar-total-value">—</span>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">EPA+DHA 합</span>
+                <div class="bar-track"><div class="bar-fill o3-bar-sum" id="o3-bar-sum"></div></div>
+                <span class="bar-value" id="o3-bar-sum-value">—</span>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">EPA</span>
+                <div class="bar-track"><div class="bar-fill o3-bar-epa" id="o3-bar-epa"></div></div>
+                <span class="bar-value" id="o3-bar-epa-value">—</span>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">DHA</span>
+                <div class="bar-track"><div class="bar-fill o3-bar-dha" id="o3-bar-dha"></div></div>
+                <span class="bar-value" id="o3-bar-dha-value">—</span>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">기타 지방산</span>
+                <div class="bar-track"><div class="bar-fill o3-bar-other" id="o3-bar-other"></div></div>
+                <span class="bar-value" id="o3-bar-other-value">—</span>
+              </div>
+              <p class="compare-sub">포장 앞면의 “오메가3 1,000mg”은 EPA·DHA만이 아니라 기타 지방산을 포함한 총량일 수 있습니다. 식약처가 정한 지표성분은 ‘EPA 및 DHA의 합’입니다.</p>
+            </div>
+
+            <div class="compare-box" id="o3-scale-box">
+              <p class="compare-title">식약처 인정 하루 섭취량 대비 위치 <span class="text-muted small">(EPA+DHA 합 · 하루 기준)</span></p>
+              <div class="o3-legend">
+                <span><i class="o3-dot o3-dot--under"></i>부족 &lt; 500 mg</span>
+                <span><i class="o3-dot o3-dot--ok"></i>적정 범위 500~2,000 mg</span>
+                <span><i class="o3-dot o3-dot--over"></i>초과 주의 &gt; 2,000 mg</span>
+              </div>
+              <div class="o3-scale">
+                <div class="o3-scale-bar" aria-hidden="true">
+                  <span class="o3-zone o3-zone--under"></span>
+                  <span class="o3-zone o3-zone--ok"></span>
+                  <span class="o3-zone o3-zone--over"></span>
+                  <span class="o3-marker is-hidden" id="o3-marker"></span>
+                </div>
+                <div class="o3-scale-ticks" aria-hidden="true">
+                  <span style="left:0">0</span>
+                  <span style="left:20%">500</span>
+                  <span style="left:80%">2,000</span>
+                  <span style="left:100%">2,500+</span>
+                </div>
+              </div>
+              <p class="o3-sub" id="o3-scale-result">값을 입력하면 하루 EPA+DHA 합이 식약처 인정 범위(0.5~2 g) 어디에 있는지 표시됩니다.</p>
+              <p class="compare-sub">식약처 「건강기능식품의 기준 및 규격」의 EPA+DHA 합 인정 하루 섭취량은 혈중 중성지질·혈행 개선 기준 0.5~2 g입니다. 눈금 단위는 mg(하루 EPA+DHA 합)이며, 2,500 mg을 넘으면 오른쪽 끝에 고정됩니다. 이 범위는 기능성을 인정한 양이지 안전 상한이 아닙니다.</p>
+            </div>
+
+            <p class="alert-section-title">판정 · 참고 안내</p>
+            <div class="alert-list" id="o3-alerts"></div>
+
+            <p class="result-note">
+              식약처 인정 하루 섭취량(EPA+DHA 합 0.5~2 g)은 <b>기능성을 인정한 양</b>이지 안전 상한이 아닙니다.
+              2025 한국인 영양소 섭취기준의 성인(19세 이상) EPA+DHA 충분섭취량은 하루 250 mg이며, 이 계산은 보충제 라벨 기준이라 생선 등 식품으로 섭취한 양은 포함하지 않습니다.
+              항응고제·항혈소판제·혈압강하제를 드시거나 수술 전, 임신·수유 중이면 의사·약사와 상의하세요. 이 체크기는 특정 제품이나 브랜드를 권하지 않습니다.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- [AdSense 자리] 승인 후 계산기 아래·관련 영상 위 여백에 광고 코드를 삽입할 수 있습니다. -->
+      <div class="related-video">
+        <span class="rv-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8ZM10 15V9l5 3-5 3Z"/></svg>
+        </span>
+        <div class="rv-body">
+          <span class="rv-label">함께 보면 좋은 영상 · 건강체크랩 5편</span>
+          <strong class="rv-title">오메가3, 비싼 rTG가 답일까? 흡수율·EPA+DHA 함량·산패 TOTOX 3가지 기준 총정리</strong>
+          <p class="rv-desc">rTG·TG·EE 흡수 차이(124% vs 73%), 라벨의 “1,000mg”과 EPA+DHA 합을 구분하는 법, TOTOX 기준과 고용량에서 보고된 심방세동까지 공식 자료와 동료 심사 논문으로 정리한 영상입니다.</p>
+          <div class="rv-links">
+            <a class="rv-link rv-link--yt" href="https://youtu.be/kA8J6QHKpZ4" target="_blank" rel="noopener noreferrer">5편 오메가3 고르는 법 ↗</a>
+            <a class="rv-link" href="https://www.youtube.com/@healthchecklab_kr" target="_blank" rel="noopener noreferrer">건강체크랩 채널 ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-label="설명과 공식 출처">
+    <div class="container container--narrow">
+      <article class="article">
+
+        <h2>“오메가3 1,000mg”과 “EPA+DHA 합”은 다릅니다</h2>
+        <p>
+          포장 앞면의 <strong>“오메가3 1,000mg”</strong>은 EPA·DHA만이 아니라 EPA, DHA, 기타 지방산을 모두 합친 양일 수 있습니다.
+          식약처 「건강기능식품의 기준 및 규격」이 정한 지표성분은 <strong>‘EPA 및 DHA의 합’</strong>입니다.
+          라벨의 기능정보 또는 영양정보에서 ‘EPA 및 DHA의 합’을 찾아 그 값으로 하루 섭취량을 계산하세요.
+        </p>
+        <div class="example-box">
+          <p class="example-title">계산 예시 — 흔한 1,000mg 라벨</p>
+          <ul class="example-list">
+            <li><span>1회분 표시 총 함량</span><b>1,000 mg</b></li>
+            <li><span>EPA 360 mg + DHA 240 mg</span><b>EPA+DHA 합 600 mg</b></li>
+            <li><span>순도 (EPA+DHA ÷ 표시 총 함량)</span><b>60%</b></li>
+            <li><span>하루 1회 섭취 → 식약처 기준 0.5~2 g</span><b>적정 범위</b></li>
+          </ul>
+          <p class="example-note">같은 1정 1,000mg이라도 실제 EPA+DHA 합은 제품마다 다릅니다. 특정 브랜드를 추천하는 예시가 아닙니다.</p>
+        </div>
+
+        <div class="key-figures">
+          <div class="key-figure"><span>식약처 인정 하루</span><strong>0.5 ~ 2 g</strong><small>EPA+DHA 합 · 혈중 중성지질·혈행</small></div>
+          <div class="key-figure"><span>성인 충분섭취량</span><strong>250 mg</strong><small>2025 한국인 영양소 섭취기준</small></div>
+          <div class="key-figure"><span>FDA 안전 기준</span><strong>하루 5 g</strong><small>보충제 EPA+DHA</small></div>
+          <div class="key-figure"><span>GOED 자율 기준</span><strong>TOTOX 26 이하</strong><small>PV 5 이하 · p-AV 20 이하</small></div>
+        </div>
+
+        <h2>식약처 인정 기능성별 하루 섭취량 (EPA+DHA 합)</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <caption>식약처 「건강기능식품의 기준 및 규격」 고시 제2026-43호(2026.6.11 시행) · EPA 및 DHA 함유 유지</caption>
+            <thead>
+              <tr><th scope="col">기능성</th><th scope="col">EPA+DHA 합 / 하루</th></tr>
+            </thead>
+            <tbody>
+              <tr class="is-strong"><td>혈중 중성지질 개선 · 혈행 개선</td><td>0.5 ~ 2 g</td></tr>
+              <tr><td>기억력 개선</td><td>0.9 ~ 2 g</td></tr>
+              <tr><td>건조한 눈 개선</td><td>0.6 ~ 2.24 g</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout">
+          <strong>이 범위는 기능성을 인정한 양이지 안전 상한이 아닙니다.</strong> 식약처 기준에는 오메가3의 상한섭취량이 따로 없고,
+          위 범위는 “이 양에서 기능성이 인정된다”는 뜻입니다. 식약처 주의사항은 항응고제·항혈소판제·혈압강하제 복용 시 전문가와 상담하고,
+          피부 이상반응 등 이상사례가 생기면 섭취를 중단하라고 안내합니다.
+        </div>
+        <p>
+          <strong>2025 한국인 영양소 섭취기준</strong>의 성인(19세 이상) EPA+DHA 충분섭취량은 하루 <strong>250 mg</strong>이고
+          임신·수유부는 300 mg(DHA 200 mg)입니다. 국내 기준은 충분섭취량만 정하고 권장섭취량과 상한섭취량은 설정하지 않았습니다.
+          식약처 기능성 기준 500 mg과 충분섭취량 250 mg은 목적이 다르므로, 보충제는 보통 1정당 EPA+DHA 500~600 mg대를 기준으로 봅니다.
+        </p>
+        <p>
+          해외 자료를 보면 미국 NIH ODS는 EPA+DHA의 권장량을 정하지 않았고, 미국 IOM은 알파리놀렌산(ALA)에만 충분섭취량을 두었습니다(남 1.6 g·여 1.1 g).
+          FDA는 보충제 EPA+DHA를 하루 <strong>5 g까지 안전</strong>으로 안내하며, 2004년 건강주장 라벨 규칙에서는 하루 2 g을 넘게 권하지 말라고 정했습니다.
+        </p>
+
+        <h2>가공 형태 rTG·TG·EE — 흡수 차이는 얼마나 될까</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <caption>Dyerberg 2010 (PLEFA 83:137) · Neubronner 2010 (Eur J Clin Nutr) · Lawson &amp; Hughes 1988 (BBRC)</caption>
+            <thead>
+              <tr><th scope="col">구분</th><th scope="col">TG (자연 어유)</th><th scope="col">rTG (재에스테르화)</th><th scope="col">EE (에틸에스테르)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>무엇인가</td><td class="wrap">어유 속 원래 트리글리세리드 구조</td><td class="wrap">농축 지방산을 TG 구조로 다시 결합</td><td class="wrap">에탄올과 결합한 농축 에스테르</td></tr>
+              <tr><td>흡수 (Dyerberg 2010)</td><td>100% (기준)</td><td>124%</td><td>73%</td></tr>
+              <tr><td>6개월 오메가3 지수</td><td>—</td><td>197%</td><td>171%</td></tr>
+              <tr><td>식후 지방과 함께</td><td>EPA 69→90%</td><td>유지</td><td>EE 약 3배 증가</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Dyerberg 2010은 건강한 성인 72명을 대상으로 하루 약 3.3 g을 2주 동안 이중맹검으로 비교한 연구입니다.
+          자연 어유 TG를 100으로 봤을 때 rTG 124%, EE 73%였고, rTG와 EE의 차이는 약 1.7배입니다. “3.7배” 같은 수치는 이 연구에 없습니다.
+          Neubronner 2010은 성인 150명을 6개월 무작위·이중맹검으로 비교했는데, 같은 EPA+DHA 양(1.01 g + 0.67 g)에서 오메가3 지수 상승이 rTG 197%, EE 171%로
+          rTG가 상대적으로 약 15% 높았습니다(두 배가 아닙니다).
+        </p>
+        <p>
+          Lawson &amp; Hughes 1988에서는 EE의 EPA 흡수가 저지방 식사(8 g)와 함께일 때 약 20%, 고지방 식사(44 g)와 함께일 때 약 3배 늘어 약 60%였고,
+          TG의 EPA 흡수는 69%에서 90%로 늘었습니다. 즉 EE는 함께 먹는 지방 양에 크게 좌우됩니다.
+          어느 형태든 <strong>지방이 있는 식사와 함께 드리는 것</strong>이 흡수에 크게 작용합니다.
+        </p>
+        <div class="callout callout--warn">
+          <strong>형태만 보고 비싼 제품을 고를 필요는 없습니다.</strong> 흡수 연구에서 차이는 두 배가 아니라 약 1.7배 수준이고, 식사와 함께 먹으면 차이가 줄어듭니다.
+          이 체크기는 어떤 브랜드·제품도 추천하지 않습니다.
+        </div>
+
+        <h2>산패 지표 TOTOX — GOED 자율 기준 26 이하</h2>
+        <p>
+          <strong>TOTOX = 2 × 과산화물가(PV) + 아니시딘가(p-AV)</strong>입니다. PV는 1차 산화, p-AV는 2차 산화를 보는 값으로, 두 값을 합쳐 한 숫자로 봅니다.
+          국제 오메가3 협회(GOED)의 <strong>자율 기준</strong>은 PV 5 이하, p-AV 20 이하, TOTOX 26 이하입니다.
+          이 기준은 정부가 정한 규제 한도가 아니라 산업 협회가 자율로 정한 기준입니다.
+        </p>
+        <p>
+          Bannenberg 2017(뉴질랜드 47개 제품)에서는 PV 기준 72%, p-AV 86%, TOTOX 77%가 기준을 충족했고 EPA/DHA 함량 표시는 91%가 맞았습니다.
+          Albert 2015(뉴질랜드 36개 제품)에서는 PV 기준 초과가 83%, TOTOX 초과가 50%였고 모든 산패 기준을 통과한 제품은 8%였습니다.
+          측정 기관과 제품에 따라 차이가 크므로 소비기한·보관방법·시험 성적을 함께 확인하세요.
+        </p>
+
+        <h2>고용량에서 보고된 심방세동</h2>
+        <p>
+          Gencer 2021(Circulation)은 7개 무작위 대조시험·81,210명을 모은 메타분석입니다. 오메가3 보충에서 심방세동 위험비는 1.25였고,
+          하루 1 g 이하에서는 1.12, 1 g 초과에서는 1.49, 1 g 늘 때마다 1.11이었습니다.
+          절대 위험은 낮지만 용량이 높을수록 커졌습니다.
+        </p>
+        <p>
+          EMA 2023은 처방용 오메가3 에틸에스테르 의약품에서 하루 4 g일 때 위험이 가장 컸다고 안내합니다. 처방 의약품 4 g 기준은 일반 보충제 0.5~2 g과 같은 기준이 아니지만,
+          “고용량이면 더 좋다”는 생각으로 2 g을 넘겨 오래 드시는 것은 신중해야 합니다. NIH ODS도 하루 4 g 오메가3 임상시험 2건에서 심혈관질환 고위험군의 심방세동 위험이 약간 증가했다고 설명합니다.
+        </p>
+
+        <h2>이 체크기가 반영한 것과 한계</h2>
+        <p>
+          체크기는 입력한 1회분 표시 총 함량·EPA·DHA·하루 섭취 횟수로 <strong>EPA+DHA 합, 순도, 식약처 인정 하루 범위(0.5~2 g) 대비 위치</strong>를 계산하고,
+          가공 형태 참고 팁과 TOTOX의 GOED 자율 기준(26 이하)을 안내합니다.
+        </p>
+        <p>
+          반영하지 않은 것은 생선·견과 등 식품으로 섭취한 양, 제품별 실제 흡수율과 체내 농도(오메가3 지수), 개인의 질환과 복용 중인 약의 상호작용 전체,
+          19세 미만·임신·수유부 기준입니다. 순도는 라벨에 표기된 숫자로 계산한 값이며 실제 함량을 측정한 값이 아닙니다.
+          증상이 있거나 고함량을 새로 시작하기 전에는 전문가와 상의하세요.
+        </p>
+
+        <h2>공식 출처와 기준일</h2>
+        <ul class="source-list">
+          <li><b>보건복지부·한국영양학회</b> 「2025 한국인 영양소 섭취기준」 (2025.12.31 배포) (<a href="https://www.kns.or.kr" target="_blank" rel="noopener noreferrer">kns.or.kr</a>, <a href="https://www.mohw.go.kr" target="_blank" rel="noopener noreferrer">mohw.go.kr</a>)</li>
+          <li><b>식품의약품안전처</b> 「건강기능식품의 기준 및 규격」 고시 제2026-43호(2026.6.11 시행) · 「건강기능식품의 표시기준」 고시 제2025-61호(2025.8.29 시행) · 식품안전나라 (<a href="https://www.mfds.go.kr" target="_blank" rel="noopener noreferrer">mfds.go.kr</a>, <a href="https://www.foodsafetykorea.go.kr" target="_blank" rel="noopener noreferrer">foodsafetykorea.go.kr</a>)</li>
+          <li><b>미국 국립보건원(NIH) ODS</b> — Omega-3 Fatty Acids Fact Sheet (2025.8.22) (<a href="https://ods.od.nih.gov" target="_blank" rel="noopener noreferrer">ods.od.nih.gov</a>)</li>
+          <li><b>동료 심사 논문·임상</b> — Dyerberg 2010 PLEFA, Neubronner 2010 Eur J Clin Nutr, Lawson &amp; Hughes 1988 BBRC, Bannenberg 2017 Sci Rep, Albert 2015 Sci Rep, Gencer 2021 Circulation</li>
+          <li><b>EMA</b> — 오메가3 에틸에스테르 의약품 심방세동 위험 안내(DHPC, 2023) · <b>GOED</b> — 산화(산패) 자율 기준(PV 5·p-AV 20·TOTOX 26 이하)</li>
+          <li><b>건강체크랩</b> 5편 「오메가3, 비싼 rTG가 답일까?」 (2026.12.24 기준) (<a href="https://youtu.be/kA8J6QHKpZ4" target="_blank" rel="noopener noreferrer">youtu.be/kA8J6QHKpZ4</a>)</li>
+        </ul>
+
+        <!-- [AdSense 자리] 승인 후 아티클 하단에 광고 코드를 삽입할 수 있습니다. -->
+        <div class="disclaimer-box">
+          <strong>일반 건강 정보</strong> — 이 페이지는 공식 자료와 동료 심사 논문을 바탕으로 정리한 <b>일반 건강 정보 계산 도구이며 의학적 진단·치료를 대신하지 않습니다.</b>
+          개인의 건강 상태와 복용 중인 약에 따라 달라질 수 있으니, 고함량 영양제를 새로 시작하시거나 기저질환이 있는 경우 의사·약사와 꼭 상의해 주세요.
+          특정 제품이나 브랜드를 권하지 않습니다.
+        </div>
+
+        <details class="faq">
+          <summary>“오메가3 1,000mg”이라고 적혀 있으면 EPA+DHA도 1,000mg인가요?</summary>
+          <p>아닙니다. 앞면의 1,000mg은 기타 지방산을 포함한 총 오메가3 양일 수 있습니다. 식약처 지표성분은 ‘EPA 및 DHA의 합’이므로 라벨의 기능정보에서 EPA와 DHA를 각각 확인해 더해 보세요. 예를 들어 EPA 360mg + DHA 240mg이면 합은 600mg, 순도는 60%입니다.</p>
+        </details>
+        <details class="faq">
+          <summary>식약처 인정 하루 섭취량 0.5~2 g은 안전 상한인가요?</summary>
+          <p>아니요. 기능성을 인정한 양입니다. 식약처 기준에는 오메가3의 상한섭취량이 따로 없고, 2025 한국인 영양소 섭취기준도 상한을 설정하지 않았습니다. FDA는 보충제 EPA+DHA를 하루 5 g까지 안전으로 안내하지만, 고용량에서는 심방세동 보고가 있어 2 g을 넘기는 전문가와 상의하세요.</p>
+        </details>
+        <details class="faq">
+          <summary>TOTOX 26 이하는 정부 기준인가요?</summary>
+          <p>아니요. 국제 오메가3 협회(GOED)가 산업 자율로 정한 기준입니다(과산화물가 5 이하, 아니시딘가 20 이하, TOTOX 26 이하). 정부 규제 한도가 아니므로 참고 지표로 보고 소비기한과 보관방법을 함께 확인하세요.</p>
+        </details>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" aria-label="다른 무료 도구">
+    <div class="container container--narrow tool-crossnav">
+      <div class="section-head">
+        <span class="section-kicker">More Tools</span>
+        <h2 class="section-title">다른 무료 도구도 확인해 보세요</h2>
+      </div>
+      <div class="crossnav-grid">
+        <a class="crossnav-card" href="savings.html"><span><strong>적금·파킹통장 계산기</strong><span>세후 실수령액·실질 연이율</span></span><span class="arrow" aria-hidden="true">→</span></a>
+        <a class="crossnav-card" href="yearend.html"><span><strong>2027 연말정산 체크기</strong><span>예상 환급액 계산</span></span><span class="arrow" aria-hidden="true">→</span></a>
+        <a class="crossnav-card" href="stock.html"><span><strong>주식 재무지표 자가진단</strong><span>PER·PBR·ROE·부채비율</span></span><span class="arrow" aria-hidden="true">→</span></a>
+        <a class="crossnav-card" href="supplement.html"><span><strong>영양제 상한선·궁합</strong><span>8가지 영양제 체크</span></span><span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="index.html" aria-label="체크랩 홈">
+        <span class="brand-mark" aria-hidden="true">✓</span>
+        <span class="brand-text"><strong>체크랩</strong><small>CHECKLAB</small></span>
+      </a>
+      <p>머니체크랩·건강체크랩 영상에서 다룬 숫자를 직접 계산해 보는 무료 도구 모음입니다. 모든 계산은 이용자의 브라우저에서만 이루어지며 입력값은 서버로 전송·저장되지 않습니다.</p>
+    </div>
+    <div>
+      <p class="footer-title">무료 도구</p>
+      <ul class="footer-links">
+        <li><a href="savings.html">적금·파킹통장 세후 실수령 계산기</a></li>
+        <li><a href="yearend.html">2027 연말정산 공제·환급금 체크기</a></li>
+        <li><a href="stock.html">주식 재무지표 자가진단기</a></li>
+        <li><a href="supplement.html">영양제 상한선·궁합 체크기</a></li>
+        <li><a href="omega3.html">오메가3 EPA+DHA 합산 체크기</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-title">채널 · 안내</p>
+      <ul class="footer-links">
+        <li><a href="https://www.youtube.com/@moneychecklab" target="_blank" rel="noopener noreferrer">머니체크랩 ↗</a></li>
+        <li><a href="https://www.youtube.com/@healthchecklab_kr" target="_blank" rel="noopener noreferrer">건강체크랩 ↗</a></li>
+        <li><a href="about.html">사이트 소개</a></li>
+        <li><a href="privacy.html">개인정보처리방침</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© 2026 체크랩 CHECKLAB. 무료 참고용 도구이며 특정 상품·종목·제품의 가입·투자·복용을 권하지 않습니다.</p>
+    <p>기준일 2026-12-25 · 공식 자료 기반</p>
+  </div>
+</footer>
+
+<script src="assets/js/common.js" defer></script>
+<script src="assets/js/omega3.js" defer></script>
+</body>
+</html>

@@ -7,11 +7,12 @@
 
 | 파일 | 설명 |
 | --- | --- |
-| `index.html` | 메인 허브 — 4개 도구 카드, 사용법, 채널 안내 |
+| `index.html` | 메인 허브 — 5개 도구 카드, 사용법, 채널 안내 |
 | `savings.html` | 적금·파킹통장 세후 실수령 계산기 (머니체크랩 1편 `VWSyGxejrlQ`) |
 | `yearend.html` | 2027 연말정산 공제·환급금 체크기 (머니체크랩 2편 `MkaGO71Gj_U`) |
 | `stock.html` | 주식 재무지표(PER·PBR·ROE·부채비율) 자가진단기 (주식 기초 1/4편 `YhWInfg6xh0`) |
 | `supplement.html` | 영양제 1일 상한선·궁합 체크기 (건강체크랩 1편 `zIOs19P70mA`, 3편 `IuDkJjJ7L5g`, 4편 마그네슘 `X9a_llyBId4`) |
+| `omega3.html` | 오메가3 EPA+DHA 합산 체크기 — 표시 총 함량 대비 순도·식약처 기준 위치·TOTOX (건강체크랩 5편 `kA8J6QHKpZ4`) |
 | `about.html` | 사이트 소개·편집 원칙·면책 |
 | `privacy.html` | 개인정보처리방침 |
 | `404.html` | GitHub Pages 404 페이지 |
@@ -21,6 +22,7 @@
 | `assets/js/yearend.js` | 연말정산 계산 로직 (기존 검증 로직 이식) + 화면 |
 | `assets/js/stock.js` | 주식 재무지표 계산·진단 로직 + 화면 |
 | `assets/js/supplement.js` | 영양제 상한·궁합 판정 로직 + 화면 |
+| `assets/js/omega3.js` | 오메가3 EPA+DHA 합산·순도·기준 위치 계산 로직 + 화면 |
 
 ## GitHub Pages 배포 방법 (외부 배포는 아직 하지 않음)
 
