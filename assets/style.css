@@ -828,6 +828,44 @@ details.calc-details .details-body { padding: 0 0 14px; }
 .schedule-items { font-size: 12.5px; line-height: 1.6; color: var(--ink-2); }
 .schedule-items b { color: var(--ink); font-weight: 700; }
 
+/* ---------- 오메가3 체크기 ---------- */
+.o3-compare .bar-row { grid-template-columns: 84px 1fr auto; }
+.o3-compare .bar-track { height: 12px; }
+.o3-bar-sum { background: var(--accent); }
+.o3-bar-epa { background: var(--accent); opacity: .78; }
+.o3-bar-dha { background: var(--accent); opacity: .5; }
+.o3-bar-other { background: var(--muted); opacity: .4; }
+.o3-scale { margin-top: 12px; }
+.o3-scale-bar {
+  position: relative; display: flex; height: 12px; border-radius: 999px;
+  overflow: hidden; background: var(--surface-3);
+}
+.o3-zone { display: block; height: 100%; }
+.o3-zone--under { width: 20%; background: color-mix(in srgb, var(--warn) 36%, transparent); }
+.o3-zone--ok { width: 60%; background: color-mix(in srgb, var(--ok) 36%, transparent); }
+.o3-zone--over { width: 20%; background: color-mix(in srgb, var(--danger) 36%, transparent); }
+.o3-marker {
+  position: absolute; top: 0; bottom: 0; left: 0; width: 4px; margin-left: -2px;
+  border-radius: 2px; background: var(--ink); box-shadow: 0 0 0 2px var(--surface);
+  transition: left .2s ease;
+}
+.o3-marker.is-hidden { display: none; }
+.o3-scale-ticks {
+  position: relative; height: 18px; margin-top: 5px;
+  font-size: 10.5px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums;
+}
+.o3-scale-ticks span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
+.o3-scale-ticks span:first-child { transform: none; }
+.o3-scale-ticks span:last-child { transform: translateX(-100%); }
+.o3-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 0 0 6px; font-size: 11.5px; font-weight: 700; color: var(--muted); }
+.o3-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.o3-dot { display: inline-block; width: 9px; height: 9px; border-radius: 3px; }
+.o3-dot--under { background: color-mix(in srgb, var(--warn) 58%, transparent); }
+.o3-dot--ok { background: color-mix(in srgb, var(--ok) 58%, transparent); }
+.o3-dot--over { background: color-mix(in srgb, var(--danger) 58%, transparent); }
+.o3-sub { margin: 9px 0 0; font-size: 11.5px; line-height: 1.55; color: var(--muted); }
+.o3-sub b { color: var(--ink-2); font-weight: 700; }
+
 /* ---------- 관련 영상 카드 ---------- */
 .related-video {
   display: flex; gap: 14px; align-items: flex-start;
@@ -979,7 +1017,8 @@ details.faq p { margin: 0 0 12px; font-size: 13px; line-height: 1.75; color: var
 .crossnav-card strong { display: block; font-size: 13.5px; font-weight: 800; }
 .crossnav-card span { display: block; font-size: 11.5px; color: var(--muted); margin-top: 1px; }
 .crossnav-card .arrow { color: var(--accent-strong); font-weight: 800; flex: 0 0 auto; }
-@media (min-width: 760px) { .crossnav-grid { grid-template-columns: 1fr 1fr 1fr; } }
+@media (min-width: 760px) { .crossnav-grid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1024px) { .crossnav-grid { grid-template-columns: repeat(4, 1fr); } }
 
 /* ---------- 프로즈(소개·개인정보) ---------- */
 .prose {
