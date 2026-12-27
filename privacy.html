@@ -4,12 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>개인정보처리방침 — 체크랩 CHECKLAB</title>
-  <meta name="description" content="체크랩 개인정보처리방침. 서버 저장 없이 브라우저에서만 계산하며 입력값을 수집·전송하지 않습니다. 브라우저 테마 설정, 쿠키 및 향후 제3자 광고(Google AdSense), 호스팅, 이용자 권리 안내.">
+  <meta name="description" content="체크랩 개인정보처리방침. 서버 저장 없이 브라우저에서만 계산하며 입력값을 수집·전송하지 않습니다. 방문 통계(Google Analytics), 브라우저 테마 설정, 쿠키 및 향후 제3자 광고(Google AdSense), 호스팅, 이용자 권리 안내.">
   <meta name="theme-color" content="#f4f6fb" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0a1018" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/style.css">
   <script>try{var t=localStorage.getItem('checklab-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-S0HX3RPEW9"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-S0HX3RPEW9');
+  </script>
 </head>
 <body>
 <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -44,9 +52,9 @@
         <a href="index.html">홈</a><span aria-hidden="true">/</span><span aria-current="page">개인정보처리방침</span>
       </nav>
       <h1 class="page-title">개인정보처리방침</h1>
-      <p class="page-lead">체크랩(CHECKLAB)은 이용자의 개인정보를 수집하거나 서버에 저장하지 않습니다. 아래에서 브라우저 저장소, 쿠키, 호스팅, 외부 링크에 대해 안내합니다.</p>
+      <p class="page-lead">체크랩(CHECKLAB)은 이용자의 개인정보를 수집하거나 서버에 저장하지 않습니다. 아래에서 방문 통계, 브라우저 저장소, 쿠키, 호스팅, 외부 링크에 대해 안내합니다.</p>
       <div class="page-tags">
-        <span class="pill">시행일 2026년 12월 20일</span>
+        <span class="pill">시행일 2026년 12월 27일</span>
         <span class="pill pill--outline">입력값 서버 전송 없음</span>
       </div>
     </div>
@@ -60,7 +68,7 @@
           <ol>
             <li><a href="#p1">수집하는 개인정보 항목</a></li>
             <li><a href="#p2">브라우저 저장소(localStorage)</a></li>
-            <li><a href="#p3">쿠키 및 제3자 광고</a></li>
+            <li><a href="#p3">쿠키·방문 통계 및 제3자 광고</a></li>
             <li><a href="#p4">호스팅과 접속 기록</a></li>
             <li><a href="#p5">외부 링크</a></li>
             <li><a href="#p6">민감정보·건강정보</a></li>
@@ -73,7 +81,8 @@
 
         <h2 id="p1">1. 수집하는 개인정보 항목</h2>
         <p>
-          체크랩은 <strong>회원가입, 로그인, 댓글, 결제 기능이 없으며 개인정보를 수집하지 않습니다.</strong>
+          체크랩은 <strong>회원가입, 로그인, 댓글, 결제 기능이 없으며 이름·연락처 같은 개인정보를 수집하지 않습니다.</strong>
+          사이트 이용 현황을 파악하기 위한 익명 방문 통계(Google Analytics)만 사용하며, 그 내용과 거부 방법은 아래 3항에서 안내합니다.
           계산기에 입력하는 값(총급여, 기납부세액, 부양가족 수, 카드·월세·연금 납입액, 납입액·금리·예치금, 주가·재무 수치,
           섭취 중인 영양제와 용량 등)은 이용자의 브라우저 메모리 안에서만 계산에 사용되고 서버로 전송되거나 저장되지 않습니다.
           계산 결과는 페이지를 새로고침하거나 닫으면 사라집니다.
@@ -86,9 +95,24 @@
           브라우저 설정에서 사이트 데이터를 삭제하면 언제든 바로 지워집니다.
         </p>
 
-        <h2 id="p3">3. 쿠키 및 제3자 광고</h2>
+        <h2 id="p3">3. 쿠키, 방문 통계 및 제3자 광고</h2>
         <p>
-          현재 체크랩은 자체 쿠키를 사용하지 않으며, 방문 통계·분석 도구도 설치되어 있지 않습니다.
+          <strong>방문 통계(Google Analytics)</strong> — 체크랩은 어떤 페이지와 계산기가 얼마나 이용되는지 확인하기 위해
+          Google LLC의 무료 방문 통계 도구 <strong>Google Analytics 4</strong>를 사용합니다. 이 도구는 이용자의 브라우저에
+          <code>_ga</code>, <code>_ga_…</code> 같은 쿠키를 저장해 방문 횟수, 페이지 조회, 접속 기기 종류, 대략적인 지역,
+          유입 경로 같은 이용 통계를 수집합니다. 쿠키에는 이름·이메일·전화번호 같은 개인정보가 아니라 익명의 임의 식별자만 저장되며,
+          계산기에 입력하는 값(급여, 자산, 영양제 종류·용량 등)은 어떤 경우에도 Google로 전송되지 않습니다.
+        </p>
+        <p>
+          <strong>거부 방법</strong> — 브라우저 설정에서 쿠키를 차단하거나 저장된 쿠키를 삭제하면 방문 통계 수집을 거부할 수 있습니다.
+          또는 Google이 제공하는
+          <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">Google 애널리틱스 차단 브라우저 부가기능</a>을
+          설치하면 이 사이트를 포함한 모든 사이트의 Google Analytics 수집을 차단할 수 있습니다. 쿠키를 차단해도 체크랩 계산기는 모두 그대로 이용할 수 있습니다.
+          Google이 수집하는 데이터 처리에 관한 자세한 내용은
+          <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google 개인정보처리방침</a>에서 확인할 수 있습니다.
+        </p>
+        <p>
+          체크랩은 방문 통계와 별도로 자체 쿠키를 사용하지 않습니다.
         </p>
         <p>
           향후 운영 비용을 위해 <strong>Google AdSense 등 제3자 광고</strong>를 게재할 수 있습니다. 광고가 게재되면 Google을 비롯한
@@ -126,7 +150,7 @@
         <h2 id="p8">8. 이용자의 권리</h2>
         <p>
           체크랩이 보유·보관하는 개인정보가 없으므로 열람·정정·삭제·처리정지를 요청할 대상이 없습니다. 브라우저에 저장된 테마 설정은
-          이용자가 브라우저의 사이트 데이터 삭제 기능으로 직접 지울 수 있습니다.
+          이용자가 브라우저의 사이트 데이터 삭제 기능으로 직접 지울 수 있습니다. 방문 통계 수집을 원하지 않으면 3항에 안내한 방법으로 거부할 수 있습니다.
         </p>
 
         <h2 id="p9">9. 문의처</h2>
@@ -140,12 +164,13 @@
         <h2 id="p10">10. 방침의 변경</h2>
         <p>
           법령이나 서비스 내용이 바뀌어 이 방침을 수정할 때에는 변경 내용과 시행일을 이 페이지에 게시합니다.
-          현재 방침의 시행일은 <strong>2026년 12월 20일</strong>입니다.
+          이 방침은 <strong>2026년 12월 27일</strong> 방문 통계(Google Analytics) 안내를 추가하여 개정했으며, 현재 방침의 시행일은 <strong>2026년 12월 27일</strong>입니다.
         </p>
 
         <div class="disclaimer-box">
-          <strong>요약</strong> — 체크랩은 개인정보를 수집하지 않습니다. 계산기 입력값은 브라우저 안에서만 처리되고 저장되지 않으며,
-          브라우저에는 테마 설정 하나만 저장됩니다. 향후 광고가 게재되면 이 방침에 제3자 쿠키 안내를 추가합니다.
+          <strong>요약</strong> — 체크랩은 이름·연락처 같은 개인정보를 수집하지 않습니다. 계산기 입력값은 브라우저 안에서만 처리되고 저장되지 않으며,
+          브라우저에는 테마 설정 하나만 저장됩니다. 방문 통계는 Google Analytics로 익명 집계되며 3항의 방법으로 거부할 수 있습니다.
+          향후 광고가 게재되면 이 방침에 제3자 쿠키 안내를 추가합니다.
         </div>
 
       </div>
