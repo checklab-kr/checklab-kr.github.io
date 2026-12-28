@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>국민연금 수령 시기 손익분기점 계산기 — 조기 −6% vs 정상 vs 연기 +7.2% | 체크랩</title>
+  <meta name="description" content="국민연금을 5년 일찍 받으면 매달 30% 적게, 5년 늦추면 36% 더 받습니다. 출생연도와 예상 월 연금액을 넣으면 출생연도별 정상 수령 나이, 조기·정상·연기 월 수령액, 누적 수령액이 역전되는 손익분기점을 월 단위로 계산합니다. 국민연금공단 공식 기준·참고용 단순 비교.">
+  <link rel="canonical" href="https://checklab-kr.github.io/pension.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="체크랩 CHECKLAB">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:url" content="https://checklab-kr.github.io/pension.html">
+  <meta property="og:title" content="국민연금 수령 시기 손익분기점 계산기 — 조기 −6% vs 정상 vs 연기 +7.2% | 체크랩">
+  <meta property="og:description" content="출생연도와 예상 월 연금액만 넣으면 조기·정상·연기 월 수령액과 누적 수령액 역전 나이(손익분기점)를 월 단위로 계산합니다. 국민연금공단 기준·2026년 A값 3,193,511원.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="국민연금 수령 시기 손익분기점 계산기 | 체크랩">
+  <meta name="twitter:description" content="조기 −6% vs 정상 vs 연기 +7.2% — 누적 수령액이 역전되는 나이를 월 단위로 계산해 보세요.">
+  <meta name="theme-color" content="#f5efe2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#08130f" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <script>try{var t=localStorage.getItem('checklab-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-S0HX3RPEW9"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-S0HX3RPEW9');
+  </script>
+  <style>
+    /* =========================================================
+       국민연금 계산기 전용 — 딥 포레스트/에메랄드 + 웜 크림 + 골드
+       (머니체크랩 9편 팔레트 · 공통 디자인 토큰만 덮어씀)
+       ========================================================= */
+    body.theme-pension {
+      --bg: #f5efe2;
+      --bg-soft: #ede5d3;
+      --surface: #fffdf7;
+      --surface-2: #faf4e7;
+      --surface-3: #f0e7d4;
+      --ink: #11241c;
+      --ink-2: #31463b;
+      --muted: #6a7a6f;
+      --line: #ded3bd;
+      --line-soft: #ece3d0;
+      --accent: #0f7a59;
+      --accent-strong: #0b5a42;
+      --accent-soft: #e1f2ea;
+      --accent-ink: #0a4d39;
+      --accent-border: #b7dfcd;
+      --hero-from: #08271d;
+      --hero-mid: #0d5741;
+      --hero-to: #178a64;
+      --ok: #0b7a4f;
+      --ok-soft: #e3f5eb;
+      --ok-border: #b3e1c9;
+      --warn: #8a5a00;
+      --warn-soft: #fdf1d6;
+      --warn-border: #ecd39c;
+      --info-soft: #eef5f0;
+      --pen-early: #b94f36;
+      --pen-normal: #0e7a5a;
+      --pen-defer: #a37912;
+      --pen-grid: #e3d9c4;
+      --pen-axis: #9a9787;
+      --shadow: 0 12px 32px rgba(20, 50, 38, .10);
+      --shadow-sm: 0 2px 8px rgba(20, 50, 38, .06);
+    }
+    @media (prefers-color-scheme: dark) {
+      html:not([data-theme="light"]) body.theme-pension {
+        --bg: #08130f;
+        --bg-soft: #0c1a15;
+        --surface: #0f1f1a;
+        --surface-2: #13271f;
+        --surface-3: #1a3128;
+        --ink: #eef5f0;
+        --ink-2: #c4d4ca;
+        --muted: #8fa398;
+        --line: #24382f;
+        --line-soft: #1b2c25;
+        --accent: #63d3ab;
+        --accent-strong: #8fe4c4;
+        --accent-soft: #0f2e25;
+        --accent-ink: #c9f1e1;
+        --accent-border: #215646;
+        --hero-from: #051d16;
+        --hero-mid: #0b4d39;
+        --hero-to: #147a59;
+        --ok: #5fd6a5;
+        --ok-soft: #102e25;
+        --ok-border: #1f5a44;
+        --warn: #f2b45e;
+        --warn-soft: #33270f;
+        --warn-border: #6b4b1b;
+        --info-soft: #12261f;
+        --pen-early: #ef9171;
+        --pen-normal: #63d3ab;
+        --pen-defer: #e6bd55;
+        --pen-grid: #20352c;
+        --pen-axis: #4b5f55;
+        --shadow: 0 14px 36px rgba(0, 0, 0, .40);
+        --shadow-sm: 0 2px 8px rgba(0, 0, 0, .28);
+      }
+    }
+    html[data-theme="dark"] body.theme-pension {
+      --bg: #08130f;
+      --bg-soft: #0c1a15;
+      --surface: #0f1f1a;
+      --surface-2: #13271f;
+      --surface-3: #1a3128;
+      --ink: #eef5f0;
+      --ink-2: #c4d4ca;
+      --muted: #8fa398;
+      --line: #24382f;
+      --line-soft: #1b2c25;
+      --accent: #63d3ab;
+      --accent-strong: #8fe4c4;
+      --accent-soft: #0f2e25;
+      --accent-ink: #c9f1e1;
+      --accent-border: #215646;
+      --hero-from: #051d16;
+      --hero-mid: #0b4d39;
+      --hero-to: #147a59;
+      --ok: #5fd6a5;
+      --ok-soft: #102e25;
+      --ok-border: #1f5a44;
+      --warn: #f2b45e;
+      --warn-soft: #33270f;
+      --warn-border: #6b4b1b;
+      --info-soft: #12261f;
+      --pen-early: #ef9171;
+      --pen-normal: #63d3ab;
+      --pen-defer: #e6bd55;
+      --pen-grid: #20352c;
+      --pen-axis: #4b5f55;
+      --shadow: 0 14px 36px rgba(0, 0, 0, .40);
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, .28);
+    }
+
+    /* 입력 · 슬라이더 */
+    #pen-kind .seg-btn { padding: 8px 4px; }
+    .seg-btn small { display: block; margin-top: 1px; font-size: 10.5px; font-weight: 600; opacity: .72; letter-spacing: 0; }
+    .pen-slider-wrap { margin-top: 8px; }
+    .pen-range {
+      -webkit-appearance: none; appearance: none; width: 100%; height: 26px; margin: 0;
+      background: transparent; cursor: pointer;
+    }
+    .pen-range:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 999px; }
+    .pen-range::-webkit-slider-runnable-track {
+      height: 8px; border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent) 0%, var(--accent) var(--fill, 18%), var(--surface-3) var(--fill, 18%), var(--surface-3) 100%);
+    }
+    .pen-range::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none; width: 24px; height: 24px; margin-top: -8px;
+      border-radius: 50%; background: var(--surface); border: 3px solid var(--accent);
+      box-shadow: 0 2px 6px rgba(10, 40, 30, .22);
+    }
+    .pen-range::-moz-range-track { height: 8px; border-radius: 999px; background: var(--surface-3); }
+    .pen-range::-moz-range-progress { height: 8px; border-radius: 999px; background: var(--accent); }
+    .pen-range::-moz-range-thumb {
+      width: 20px; height: 20px; border-radius: 50%; background: var(--surface);
+      border: 3px solid var(--accent); box-shadow: 0 2px 6px rgba(10, 40, 30, .22);
+    }
+    .pen-range-scale { position: relative; height: 16px; margin-top: 1px; font-size: 10.5px; font-weight: 600; color: var(--muted); }
+    .pen-range-scale span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
+    .pen-range-scale span:first-child { left: 0; transform: none; }
+    .pen-range-scale span:last-child { left: 100%; transform: translateX(-100%); }
+
+    /* 손익분기점 패널 */
+    .pen-be { margin-top: 10px; padding: 14px 13px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--line-soft); }
+    .pen-be-title { margin: 0; font-size: 12.5px; font-weight: 800; color: var(--ink); }
+    .pen-be-main { margin-top: 6px; }
+    .pen-be-who { display: block; font-size: 12px; font-weight: 700; color: var(--accent-strong); }
+    .pen-be-value {
+      display: block; margin-top: 1px;
+      font-size: clamp(28px, 8vw, 36px); font-weight: 900; letter-spacing: -0.035em; line-height: 1.15;
+      color: var(--ink); font-variant-numeric: tabular-nums;
+    }
+    .pen-be-desc { display: block; margin-top: 5px; font-size: 12px; line-height: 1.65; color: var(--ink-2); }
+    .pen-be-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 12px; }
+    @media (min-width: 640px) { .pen-be-grid { grid-template-columns: repeat(3, 1fr); } }
+    .pen-be-card { padding: 11px 12px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line-soft); min-width: 0; }
+    .pen-be-card.is-active { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
+    .pen-be-card-label { display: block; font-size: 11px; font-weight: 700; color: var(--muted); }
+    .pen-be-card.is-active .pen-be-card-label { color: var(--accent-ink); }
+    .pen-be-card-value {
+      display: block; margin-top: 2px;
+      font-size: 18px; font-weight: 900; letter-spacing: -0.025em;
+      color: var(--accent-strong); font-variant-numeric: tabular-nums;
+    }
+    .pen-be-card-sub { display: block; margin-top: 2px; font-size: 10.5px; line-height: 1.5; color: var(--muted); }
+
+    /* 그래프 */
+    .pen-chart-box { margin-top: 10px; padding: 14px 12px 12px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--line-soft); }
+    .pen-chart-box .compare-title { margin: 0 0 8px; }
+    .pen-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 0 0 6px; font-size: 11.5px; font-weight: 700; color: var(--muted); }
+    .pen-legend span { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+    .pen-legend span.is-active { color: var(--ink); }
+    .pen-line-swatch { display: inline-block; width: 16px; height: 3px; border-radius: 2px; flex: 0 0 auto; }
+    .pen-chart { width: 100%; min-height: 250px; }
+    .pen-chart svg { display: block; width: 100%; height: auto; }
+    .pen-gridline { stroke: var(--pen-grid); stroke-width: 1; }
+    .pen-gridline--v { stroke-dasharray: 2 4; opacity: .8; }
+    .pen-axis { stroke: var(--pen-axis); stroke-width: 1; }
+    .pen-tick { font-family: var(--font); font-size: 11px; font-weight: 600; fill: var(--muted); font-variant-numeric: tabular-nums; }
+    .pen-be-line { stroke: var(--accent-strong); stroke-width: 1.4; stroke-dasharray: 4 4; opacity: .9; }
+    .pen-be-label {
+      font-family: var(--font); font-size: 10.5px; font-weight: 800; fill: var(--accent-strong);
+      paint-order: stroke; stroke: var(--surface-2); stroke-width: 3px; stroke-linejoin: round;
+    }
+    .pen-chart-note { margin: 8px 0 0; font-size: 11px; line-height: 1.55; color: var(--muted); }
+
+    /* 표 */
+    .pen-table-wrap { margin-top: 10px; }
+    .data-table.pen-table th { white-space: normal; }
+    @media (max-width: 430px) {
+      .data-table.pen-table th, .data-table.pen-table td { padding: 9px 6px; }
+      .data-table.pen-table th:first-child, .data-table.pen-table td:first-child { width: 46px; }
+      .data-table.pen-table th .pen-th-sub { font-size: 9.5px; }
+    }
+    .data-table.pen-table th .pen-th-sub { display: block; margin-top: 1px; font-size: 10px; font-weight: 600; color: var(--muted); }
+    .data-table.pen-table th.pen-col-sel { background: var(--accent); color: var(--surface); }
+    .data-table.pen-table th.pen-col-sel .pen-th-sub { color: inherit; opacity: .82; }
+    .pen-table th:first-child, .pen-table td:first-child { width: 62px; white-space: nowrap; }
+    .data-table.pen-table td.pen-col-sel { background: var(--accent-soft); color: var(--accent-ink); font-weight: 800; }
+    .data-table.pen-table td.pen-zero { color: var(--muted); font-weight: 500; }
+    .pen-table-note { margin: 7px 0 0; font-size: 11px; line-height: 1.55; color: var(--muted); }
+
+    /* 아티클 표 — 폰 우선: 4열 표가 모바일에서 잘리지 않게 */
+    .article .data-table { min-width: 0; }
+    .article .data-table th, .article .data-table td { padding-left: 7px; padding-right: 7px; }
+    @media (max-width: 430px) {
+      .article .data-table th, .article .data-table td { font-size: 11.5px; padding: 8px 5px; }
+    }
+  </style>
+</head>
+<body class="theme-pension">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="체크랩 홈">
+      <span class="brand-mark" aria-hidden="true">✓</span>
+      <span class="brand-text"><strong>체크랩</strong><small>CHECKLAB</small></span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="index.html">홈</a>
+      <a href="savings.html">적금·파킹</a>
+      <a href="yearend.html">연말정산</a>
+      <a href="stock.html">주식 지표</a>
+      <a href="pension.html" aria-current="page">국민연금</a>
+      <a href="supplement.html">영양제</a>
+      <a href="omega3.html">오메가3</a>
+      <a href="about.html">소개</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="다크 모드로 전환" aria-pressed="false">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="현재 위치">
+        <a href="index.html">홈</a><span aria-hidden="true">/</span><span aria-current="page">국민연금 손익분기점 계산기</span>
+      </nav>
+      <h1 class="page-title">국민연금 수령 시기<br>손익분기점 계산기</h1>
+      <p class="page-lead">
+        5년 일찍 받으면 매달 30% 적게, 5년 늦추면 36% 더 받습니다.
+        출생연도와 예상 월 연금액만 넣으면 <strong>출생연도별 정상 수령 나이</strong>, 조기·정상·연기 <strong>월 예상 수령액</strong>,
+        누적 수령액이 역전되는 <strong>손익분기점</strong>을 월 단위로 계산합니다.
+      </p>
+      <div class="page-tags">
+        <span class="pill">머니체크랩 9편 연동</span>
+        <span class="pill pill--outline">조기 −6%/년 · 연기 +7.2%/년</span>
+        <span class="pill pill--outline">국민연금공단 기준</span>
+        <span class="pill pill--outline">참고용 단순 비교</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="tool-section" aria-label="국민연금 수령 시기 손익분기점 계산기">
+    <div class="container">
+      <div class="calc-card">
+        <header class="calc-head">
+          <span class="pill">머니체크랩 9편 · 국민연금공단 기준 (2026.12)</span>
+          <h2 class="calc-title">국민연금 수령 시기 손익분기점 계산기</h2>
+          <p class="calc-desc">출생연도와 예상 월 연금액, 받고 싶은 시기(조기·정상·연기)를 고르세요. 입력값은 브라우저에서만 계산되며 어디에도 저장되지 않습니다.</p>
+        </header>
+
+        <div class="calc-body">
+
+          <!-- 1) 출생연도 -->
+          <div class="field">
+            <div class="field-row">
+              <label class="field-label" for="pen-birth">출생연도</label>
+              <span class="field-note">1953~2000년</span>
+            </div>
+            <div class="input-wrap">
+              <input class="input" id="pen-birth" type="text" inputmode="numeric" autocomplete="off" value="1968" placeholder="예: 1968" aria-describedby="pen-birth-hint">
+              <span class="unit">년생</span>
+            </div>
+            <div class="chips" role="group" aria-label="출생연도 빠른 선택">
+              <button type="button" class="chip" data-pen-birth="1958">1958년</button>
+              <button type="button" class="chip" data-pen-birth="1963">1963년</button>
+              <button type="button" class="chip" data-pen-birth="1968">1968년</button>
+              <button type="button" class="chip" data-pen-birth="1972">1972년</button>
+              <button type="button" class="chip" data-pen-birth="1980">1980년</button>
+            </div>
+            <p class="field-hint" id="pen-birth-hint"><b>1968년생</b> → 정상 수령 <b>64세</b> (2032년) · 조기 최대 59세~ / 연기 최대 69세~</p>
+          </div>
+
+          <!-- 2) 예상 월 연금액 -->
+          <div class="field">
+            <div class="field-row">
+              <label class="field-label" for="pen-amount">예상 월 연금액 (정상 수령 기준)</label>
+              <span class="field-note">만 원 단위</span>
+            </div>
+            <div class="input-wrap">
+              <input class="input" id="pen-amount" type="text" inputmode="numeric" autocomplete="off" value="100" aria-describedby="pen-amount-hint">
+              <span class="unit">만 원</span>
+            </div>
+            <div class="pen-slider-wrap">
+              <label class="visually-hidden" for="pen-range">예상 월 연금액 슬라이더 (만 원)</label>
+              <input class="pen-range" id="pen-range" type="range" min="10" max="500" step="5" value="100">
+              <div class="pen-range-scale" aria-hidden="true"><span style="left:0">10만</span><span style="left:18.4%">100만</span><span style="left:49%">250만</span><span style="left:100%">500만</span></div>
+            </div>
+            <div class="chips" role="group" aria-label="예상 월 연금액 빠른 선택">
+              <button type="button" class="chip" data-pen-amount="50">50만</button>
+              <button type="button" class="chip" data-pen-amount="100">100만</button>
+              <button type="button" class="chip" data-pen-amount="150">150만</button>
+              <button type="button" class="chip" data-pen-amount="200">200만</button>
+              <button type="button" class="chip" data-pen-amount="300">300만</button>
+            </div>
+            <p class="field-hint" id="pen-amount-hint">국민연금공단 ‘내 연금 알아보기’의 <b>예상 노령연금 월액(정상 수령 기준)</b>을 넣으세요. 10~1,000만 원까지 입력할 수 있습니다.</p>
+          </div>
+
+          <!-- 3) 수령 시기 선택 -->
+          <div class="field">
+            <div class="field-row">
+              <span class="field-label" id="pen-kind-label">수령 시기 선택</span>
+              <span class="field-note">최대 5년 · −30% / +36%</span>
+            </div>
+            <div class="segmented" role="group" aria-labelledby="pen-kind-label" id="pen-kind">
+              <button type="button" class="seg-btn is-active" data-pen-kind="early" aria-pressed="true">조기 수령<small>연 −6%</small></button>
+              <button type="button" class="seg-btn" data-pen-kind="normal" aria-pressed="false">정상 수령<small>100%</small></button>
+              <button type="button" class="seg-btn" data-pen-kind="defer" aria-pressed="false">연기 수령<small>연 +7.2%</small></button>
+            </div>
+          </div>
+
+          <div class="field" id="pen-years-wrap">
+            <div class="field-row">
+              <span class="field-label" id="pen-years-label">몇 년 앞당길까요?</span>
+              <span class="field-note">1~5년</span>
+            </div>
+            <div class="chips" role="group" aria-labelledby="pen-years-label" id="pen-years">
+              <button type="button" class="chip" data-pen-years="1" aria-pressed="false">1년</button>
+              <button type="button" class="chip" data-pen-years="2" aria-pressed="false">2년</button>
+              <button type="button" class="chip" data-pen-years="3" aria-pressed="false">3년</button>
+              <button type="button" class="chip" data-pen-years="4" aria-pressed="false">4년</button>
+              <button type="button" class="chip is-active" data-pen-years="5" aria-pressed="true">5년</button>
+            </div>
+            <p class="field-hint" id="pen-years-hint">1년 앞당길 때마다 <b>−6%</b>(월 −0.5%) · 최대 5년 <b>−30%</b>. 2026년 A값(3,193,511원) 이하 소득이어야 신청할 수 있습니다.</p>
+          </div>
+
+          <div class="tier-actions">
+            <button type="button" class="btn btn--small btn--ghost" id="pen-reset">기본값으로 되돌리기 (1968년생 · 100만 원 · 5년 조기)</button>
+          </div>
+
+          <div class="result" aria-live="polite">
+            <div class="result-hero" id="pen-hero">
+              <span class="result-hero-label" id="pen-hero-label">5년 조기 수령 · 월 예상 연금액 (정상 대비 −30%)</span>
+              <strong class="result-hero-value" id="pen-hero-value">70 <em>만 원</em></strong>
+              <span class="result-hero-sub" id="pen-hero-sub">59세부터 평생 · 1968년생 정상 64세(100만 원) 기준 · 연 −6% × 5년</span>
+            </div>
+
+            <div class="stats-grid stats-grid--4">
+              <div class="stat">
+                <span class="stat-label">정상 수령 개시</span>
+                <strong class="stat-value" id="pen-stat-normal">64세</strong>
+                <span class="stat-sub" id="pen-stat-normal-sub">1968년생 · 2032년</span>
+              </div>
+              <div class="stat">
+                <span class="stat-label">수령 시작 나이</span>
+                <strong class="stat-value" id="pen-stat-start">59세</strong>
+                <span class="stat-sub" id="pen-stat-start-sub">정상보다 5년 빠름</span>
+              </div>
+              <div class="stat">
+                <span class="stat-label">월 예상 수령액</span>
+                <strong class="stat-value is-accent" id="pen-stat-monthly">70만 원</strong>
+                <span class="stat-sub" id="pen-stat-monthly-sub">정상 대비 −30% · 연 −6% × 5년</span>
+              </div>
+              <div class="stat">
+                <span class="stat-label">손익분기점</span>
+                <strong class="stat-value is-accent" id="pen-stat-be">75세 8개월</strong>
+                <span class="stat-sub" id="pen-stat-be-sub">정상 수령과 누적 역전</span>
+              </div>
+            </div>
+
+            <!-- 손익분기점 배지 -->
+            <div class="pen-be" id="pen-be">
+              <p class="pen-be-title">누적 수령액 역전 나이 (손익분기점)</p>
+              <div class="pen-be-main">
+                <span class="pen-be-who" id="pen-be-who">5년 조기 수령 vs 정상 수령</span>
+                <strong class="pen-be-value" id="pen-be-value">75세 8개월</strong>
+                <span class="pen-be-desc" id="pen-be-desc">이 나이까지는 5년 조기 수령 누적이 더 많고, 이후에는 정상 수령이 더 많아집니다. 역전 시점 누적 약 1억 4,000만 원.</span>
+              </div>
+              <div class="pen-be-grid">
+                <div class="pen-be-card is-active" id="pen-be-card-early">
+                  <span class="pen-be-card-label">5년 조기 vs 정상</span>
+                  <strong class="pen-be-card-value" id="pen-be-early-value">75세 8개월</strong>
+                  <span class="pen-be-card-sub" id="pen-be-early-sub">59세 vs 64세 시작 · 약 1억 4,000만 원</span>
+                </div>
+                <div class="pen-be-card" id="pen-be-card-defer">
+                  <span class="pen-be-card-label">정상 vs 5년 연기</span>
+                  <strong class="pen-be-card-value" id="pen-be-defer-value">82세 11개월</strong>
+                  <span class="pen-be-card-sub" id="pen-be-defer-sub">64세 vs 69세 시작 · 약 2억 2,700만 원</span>
+                </div>
+                <div class="pen-be-card" id="pen-be-card-cross">
+                  <span class="pen-be-card-label">5년 조기 vs 5년 연기</span>
+                  <strong class="pen-be-card-value" id="pen-be-cross-value">79세 8개월</strong>
+                  <span class="pen-be-card-sub" id="pen-be-cross-sub">59세 vs 69세 시작 · 약 1억 7,360만 원</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 그래프 -->
+            <div class="pen-chart-box">
+              <p class="compare-title">나이별 누적 수령액 그래프 <span class="text-muted small">(만 원 · 5년 조기 vs 정상 vs 5년 연기)</span></p>
+              <div class="pen-legend" id="pen-chart-legend"></div>
+              <div class="pen-chart" id="pen-chart"></div>
+              <p class="pen-chart-note" id="pen-chart-note">가로축 만 나이 · 세로축 누적 수령액(만 원).</p>
+            </div>
+
+            <!-- 나이별 누적 비교 표 -->
+            <div class="table-wrap pen-table-wrap">
+              <table class="data-table pen-table">
+                <caption id="pen-table-caption">나이별 누적 수령액 비교 · 단위: 만 원 · 1968년생 · 정상 월 100만 원 기준</caption>
+                <thead id="pen-table-head"></thead>
+                <tbody id="pen-table-body"></tbody>
+              </table>
+            </div>
+            <p class="pen-table-note">강조한 열이 현재 선택한 조건입니다. 표와 그래프는 만 나이(생일) 시점 기준이라 수령 시작 나이와 같은 행은 0이며, 누적액은 정상 수령 기준 월 연금액을 고정한 단순 합계입니다.</p>
+
+            <p class="alert-section-title">손익분기점 해석 · 확인할 점</p>
+            <div class="alert-list" id="pen-alerts"></div>
+
+            <p class="result-note">
+              국민연금공단 <b>nps.or.kr</b> 공시 기준의 참고용 계산입니다. 실제 수령액은 물가상승률 연동 조정, 연금소득세(연령별 3.3~5.5%), 건강보험료,
+              기초연금·부양가족연금·유족연금, 수급 중 소득 활동에 따른 감액, 가입기간과 소득 이력에 따라 달라집니다.
+              최종 예상액은 국민연금공단 ‘내 연금 알아보기’와 고객센터(1355)에서 확인하세요.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- [AdSense 자리] 승인 후 계산기 아래·관련 영상 위 여백에 광고 코드를 삽입할 수 있습니다. -->
+      <div class="related-video">
+        <span class="rv-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8ZM10 15V9l5 3-5 3Z"/></svg>
+        </span>
+        <div class="rv-body">
+          <span class="rv-label">함께 보면 좋은 영상 · 머니체크랩 9편</span>
+          <strong class="rv-title">국민연금 수령 시기 — 조기 −6% vs 연기 +7.2%, 2027년 보험료 10%·출생연도별 수령나이 총정리</strong>
+          <p class="rv-desc">출생연도별 수령 개시 나이, 조기 감액·연기 가산 구조, 손익분기점과 2027년 보험료율 10% 인상까지 국민연금공단·보건복지부 공식 자료로 정리한 영상입니다.</p>
+          <div class="rv-links">
+            <!-- EP9-VIDEO-URL: 9편 공개 후 아래 href를 https://youtu.be/<영상ID> 로 교체 -->
+            <a class="rv-link rv-link--yt" href="https://www.youtube.com/@moneychecklab" target="_blank" rel="noopener noreferrer">머니체크랩 9편 보기 ↗</a>
+            <a class="rv-link" href="https://www.youtube.com/@moneychecklab" target="_blank" rel="noopener noreferrer">머니체크랩 채널 ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-label="설명과 공식 출처">
+    <div class="container container--narrow">
+      <article class="article">
+
+        <h2>조기 −6% vs 연기 +7.2% — 월 예상 수령액은 이렇게 달라집니다</h2>
+        <p>
+          국민연금 <strong>조기노령연금</strong>은 정상 수령 나이보다 최대 5년 일찍 받는 대신, 1년 앞당길 때마다 <strong>6%(월 0.5%)</strong>씩 감액되어
+          최대 <strong>30%</strong> 적게 평생 받습니다. <strong>연기연금</strong>은 반대로 정상 수령 나이부터 최대 5년 늦추는 대신,
+          1년 늦출 때마다 <strong>7.2%(월 0.6%)</strong>씩 가산되어 최대 <strong>36%</strong> 더 받습니다. 감액·가산된 금액은 평생 유지됩니다.
+        </p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <caption>정상 수령 나이 65세(1969년 이후 출생)·정상 월 연금액 100만 원 기준 예시 · 국민연금공단 기준</caption>
+            <thead>
+              <tr><th scope="col">수령 시기</th><th scope="col">시작 나이</th><th scope="col">지급률</th><th scope="col">월 수령액</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>5년 조기</td><td>60세</td><td>70%</td><td>70만 원</td></tr>
+              <tr><td>4년 조기</td><td>61세</td><td>76%</td><td>76만 원</td></tr>
+              <tr><td>3년 조기</td><td>62세</td><td>82%</td><td>82만 원</td></tr>
+              <tr><td>2년 조기</td><td>63세</td><td>88%</td><td>88만 원</td></tr>
+              <tr><td>1년 조기</td><td>64세</td><td>94%</td><td>94만 원</td></tr>
+              <tr class="is-strong"><td>정상 수령</td><td>65세</td><td>100%</td><td>100만 원</td></tr>
+              <tr><td>1년 연기</td><td>66세</td><td>107.2%</td><td>107.2만 원</td></tr>
+              <tr><td>2년 연기</td><td>67세</td><td>114.4%</td><td>114.4만 원</td></tr>
+              <tr><td>3년 연기</td><td>68세</td><td>121.6%</td><td>121.6만 원</td></tr>
+              <tr><td>4년 연기</td><td>69세</td><td>128.8%</td><td>128.8만 원</td></tr>
+              <tr><td>5년 연기</td><td>70세</td><td>136%</td><td>136만 원</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          조기노령연금은 청구 시점이 수급연령에 가까울수록 감액률이 줄어듭니다. 정확히 5년 앞당겨 청구하면 70%이고,
+          수급연령이 된 달의 다음 달 이후에 청구하면 1개월마다 0.5%씩 감액률이 작아집니다. 위 표와 이 계산기는 연 단위(12개월)로
+          앞당기거나 늦춘 경우를 계산합니다.
+        </p>
+
+        <div class="key-figures">
+          <div class="key-figure"><span>조기 감액</span><strong>연 −6%</strong><small>월 −0.5% · 최대 5년 −30%</small></div>
+          <div class="key-figure"><span>연기 가산</span><strong>연 +7.2%</strong><small>월 +0.6% · 최대 5년 +36%</small></div>
+          <div class="key-figure"><span>2026년 A값</span><strong>3,193,511원</strong><small>조기 수령 소득 기준(월평균)</small></div>
+          <div class="key-figure"><span>2027년 보험료율</span><strong>10%</strong><small>2026년 9.5% → 2033년 13%</small></div>
+        </div>
+
+        <h2>출생연도별 국민연금 수령 나이</h2>
+        <p>
+          노령연금 지급개시연령은 2013년부터 5년마다 1세씩 상향되어, 1953년생부터는 출생연도에 따라 <strong>61~65세</strong>로 다릅니다.
+          조기노령연금은 정상 수령 나이보다 5년 이른 때부터 신청할 수 있고, 연기연금은 정상 수령 나이부터 최대 5년까지 늦출 수 있습니다.
+        </p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <caption>국민연금공단 노령연금 지급개시연령 · 국민연금법 부칙(법률 제8541호) 기준</caption>
+            <thead>
+              <tr><th scope="col">출생연도</th><th scope="col">정상 수령</th><th scope="col">조기 최소 나이</th><th scope="col">연기 최대 나이</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1953~1956년생</td><td>61세</td><td>56세</td><td>66세</td></tr>
+              <tr><td>1957~1960년생</td><td>62세</td><td>57세</td><td>67세</td></tr>
+              <tr><td>1961~1964년생</td><td>63세</td><td>58세</td><td>68세</td></tr>
+              <tr><td>1965~1968년생</td><td>64세</td><td>59세</td><td>69세</td></tr>
+              <tr class="is-strong"><td>1969년 이후</td><td>65세</td><td>60세</td><td>70세</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          1952년 이전 출생자는 정상 60세(조기 55세)가 적용됩니다. 특수직종근로자는 별도 기준(정상 55~60세)이 적용되며, 이 계산기는 일반 가입자를 기준으로 합니다.
+        </p>
+
+        <h2>손익분기점(누적 수령액 역전 나이) 계산 원리</h2>
+        <p>
+          <strong>손익분기점</strong>은 조기·연기 수령으로 받은 누적 연금이 정상 수령의 누적 연금과 같아지는 나이입니다.
+          “5년 조기 vs 정상”, “정상 vs 5년 연기”, “5년 조기 vs 5년 연기”를 <strong>월 단위</strong>로 비교합니다.
+        </p>
+        <div class="callout">
+          <strong>월 단위 계산식</strong>
+          <ul>
+            <li>조기 <em>y</em>년: 월 수령액 = 정상 월 연금액 × (1 − 0.06 × <em>y</em>), 시작 나이 = 정상 나이 − <em>y</em></li>
+            <li>연기 <em>y</em>년: 월 수령액 = 정상 월 연금액 × (1 + 0.072 × <em>y</em>), 시작 나이 = 정상 나이 + <em>y</em></li>
+            <li>누적 수령액 C(t) = 월 수령액 × (t − 시작 나이 × 12), t는 태어난 뒤 지난 개월 수</li>
+            <li>역전 개월 t* = 12 × (M₂×S₂ − M₁×S₁) ÷ (M₂ − M₁) — 소수점은 올림(그 달부터 늦게 시작한 쪽 누적이 앞섬)</li>
+          </ul>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <caption>정상 수령 65세·정상 월 연금액 100만 원 기준 · 월 단위 계산(올림)</caption>
+            <thead>
+              <tr><th scope="col">비교</th><th scope="col">수령 시작</th><th scope="col">역전 나이</th><th scope="col">역전 시점 누적</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>5년 조기 vs 정상</td><td>60세 vs 65세</td><td>76세 8개월</td><td>약 1억 4,000만 원</td></tr>
+              <tr><td>정상 vs 5년 연기</td><td>65세 vs 70세</td><td>83세 11개월</td><td>약 2억 2,700만 원</td></tr>
+              <tr class="is-strong"><td>5년 조기 vs 5년 연기</td><td>60세 vs 70세</td><td>80세 8개월</td><td>약 1억 7,360만 원</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="example-box">
+          <p class="example-title">계산 예시 — 정상 65세·월 100만 원, 5년 조기 vs 정상</p>
+          <ul class="example-list">
+            <li><span>5년 조기 (60세 시작, 월 70만 원)</span><b>누적 = 70만 원 × 받은 개월 수</b></li>
+            <li><span>정상 (65세 시작, 월 100만 원)</span><b>누적 = 100만 원 × 받은 개월 수</b></li>
+            <li><span>65세 시점 누적</span><b>조기 4,200만 원 vs 정상 0원</b></li>
+            <li><span>76세 8개월(920개월) 시점 누적</span><b>조기 1억 4,000만 원 = 정상 1억 4,000만 원</b></li>
+            <li><span>80세 시점 누적</span><b>조기 1억 6,800만 원 &lt; 정상 1억 8,000만 원</b></li>
+          </ul>
+          <p class="example-note">65세 시점 조기 누적은 60세부터 5년(60개월) × 70만 원 = 4,200만 원입니다. 76세 8개월에는 조기 200개월 × 70만 원과 정상 140개월 × 100만 원이 모두 1억 4,000만 원이 됩니다.</p>
+        </div>
+        <p>
+          출생연도가 달라 정상 수령 나이가 64세라면 같은 간격이 그대로 1세씩 앞당겨져, 5년 조기 vs 정상은 <strong>75세 8개월</strong>,
+          정상 vs 5년 연기는 <strong>82세 11개월</strong>, 5년 조기 vs 5년 연기는 <strong>79세 8개월</strong>이 됩니다.
+          월 연금액이 100만 원이든 300만 원이든 감액·가산은 비율이므로 <strong>역전 나이는 달라지지 않고</strong> 누적 금액만 비례해 커집니다.
+        </p>
+        <div class="callout callout--warn">
+          <strong>손익분기점은 “몇 살까지 받느냐”에 따라 달라집니다.</strong> 역전 나이보다 오래 생존하면 늦게 받는 쪽의 누적이 더 크고,
+          그 전이라면 일찍 받는 쪽이 누적에서 유리합니다. 다만 이 계산은 물가상승률·세금·건강보험료·기초연금을 반영하지 않은 단순 비교이므로,
+          건강 상태와 생활비·다른 소득을 함께 보고 판단해야 합니다.
+        </div>
+
+        <h2>조기 수령·연기 수령 전에 꼭 확인할 것</h2>
+        <h3>조기노령연금 — 가입기간 10년 이상, 소득 요건</h3>
+        <ul>
+          <li>가입기간이 <strong>10년 이상</strong>이고 출생연도별 조기노령연금 나이(정상 수령 나이 −5년) 이상이어야 합니다.</li>
+          <li>소득이 있는 업무에 종사하지 않아야 합니다. 월평균소득이 <strong>A값(2026년 3,193,511원)</strong>을 넘으면 소득이 있는 업무 종사로 봅니다.</li>
+          <li><strong>60세 미만</strong>에서 소득 있는 업무에 종사하면 그 기간의 조기노령연금은 지급이 정지됩니다.</li>
+          <li>감액은 부양가족연금을 뺀 노령연금액에 적용되고, 감액된 비율은 평생 유지됩니다.</li>
+        </ul>
+        <h3>연기연금 — 최대 5년, 전액 또는 50~90%</h3>
+        <ul>
+          <li>정상 수령 나이부터 최대 5년까지 연기할 수 있습니다(예: 1969년 이후 출생은 65세 → 70세).</li>
+          <li>전액을 연기하거나 <strong>50·60·70·80·90%</strong> 중 하나를 골라 일부만 연기할 수 있습니다(10% 단위).</li>
+          <li>연기 기간에는 연금을 받지 못하고, 가산은 부양가족연금을 뺀 노령연금액을 기준으로 합니다.</li>
+          <li>연기 가산분은 <strong>유족연금</strong> 산정에 반영되지 않으며, 연금소득세·건강보험료·기초연금액에 영향을 줄 수 있습니다.</li>
+        </ul>
+        <h3>정상 수령 중 소득 활동 — A값+200만 원 이상이면 감액</h3>
+        <p>
+          2026년 6월 17일 시행 개정으로 근로소득과 사업소득을 합산한 월평균소득이 <strong>A값+200만 원(2026년 5,193,511원)</strong> 이상이면
+          수급개시연령부터 5세가 될 때까지 노령연금이 감액될 수 있습니다. 감액 금액은 노령연금액의 1/2을 넘지 않습니다.
+        </p>
+        <h3>2027년 국민연금 보험료율 10%</h3>
+        <p>
+          2025년 3월 국회를 통과한 국민연금법 개정(2026년 1월 1일 시행)에 따라 보험료율은 2026년 9.5%에서 2027년 <strong>10.0%</strong>로 오르고,
+          매년 0.5%p씩 올라 2033년 13%가 됩니다. 소득대체율은 2026년부터 43%로 상향되었습니다. 사업장가입자는 보험료의 절반을 회사가 부담하고
+          지역가입자는 전액 본인이 부담합니다. 월 소득 300만 원 직장가입자의 본인 부담은 9.5% 기준 14만 2,500원에서 10% 기준 15만 원으로 오릅니다(단순 계산).
+        </p>
+
+        <h2>이 계산기가 반영한 것과 반영하지 않은 것</h2>
+        <p>
+          <strong>반영한 것</strong> — 출생연도별 정상 수령 나이 자동 계산, 조기 1~5년 감액(연 6%)·연기 1~5년 가산(연 7.2%) 월 수령액,
+          월 단위 누적 수령액, 5년 조기·정상·5년 연기의 손익분기점, 시작 나이를 고려한 65·70·75·80·85·90세 누적 비교 표와 꺾은선 그래프.
+        </p>
+        <p>
+          <strong>반영하지 않은 것</strong> — 매년 물가상승률에 따른 연금액 조정, 연금소득세(연령별 3.3~5.5%)·건강보험료·기초연금·유족연금·부양가족연금,
+          수급 중 소득 활동에 따른 감액, 가입기간 10년과 소득 요건, 지급 사유가 생긴 달의 다음 달부터 지급되는 1개월 지연과 청구 시점별 소수 개월 조정.
+          또한 정상 수령 기준 월 연금액을 고정한 명목 금액 단순 비교이므로 실제 수령액과 다를 수 있습니다.
+        </p>
+
+        <h2>자주 묻는 질문</h2>
+        <details class="faq">
+          <summary>5년 조기 수령과 5년 연기 수령은 몇 살에 역전되나요?</summary>
+          <p>정상 수령 나이 65세(1969년 이후 출생)·월 100만 원 기준으로 80세 8개월입니다. 60세부터 월 70만 원을 받는 5년 조기와 70세부터 월 136만 원을 받는 5년 연기의 누적액이 이때 처음 같아지고(약 1억 7,360만 원), 이후에는 5년 연기 누적이 더 커집니다. 출생연도별 정상 수령 나이에 맞춰 계산기에서 확인할 수 있습니다.</p>
+        </details>
+        <details class="faq">
+          <summary>정상 수령 나이가 64세면 손익분기점도 1년 빨라지나요?</summary>
+          <p>네. 1968년생(정상 64세) 기준으로 5년 조기 vs 정상은 75세 8개월, 정상 vs 5년 연기는 82세 11개월, 5년 조기 vs 5년 연기는 79세 8개월입니다. 손익분기점은 정상 수령 나이를 기준으로 같은 간격만큼 이동합니다.</p>
+        </details>
+        <details class="faq">
+          <summary>예상 월 연금액이 달라지면 손익분기점도 달라지나요?</summary>
+          <p>아니요. 감액·가산은 정상 월 연금액에 대한 비율(연 −6% / +7.2%)이라, 월 연금액이 100만 원이든 300만 원이든 역전 나이는 같습니다. 누적 수령액 숫자만 비례해서 커집니다.</p>
+        </details>
+        <details class="faq">
+          <summary>조기 수령을 받다가 다시 일하면 어떻게 되나요?</summary>
+          <p>60세 미만에서 소득 있는 업무(월평균소득이 A값 초과)에 종사하면 그 기간의 조기노령연금 지급이 정지됩니다. 60세가 되거나 소득이 없어지면 다시 지급되지만, 재지급 시점의 금액은 기수급기간 등에 따라 달라질 수 있으므로 국민연금공단에 확인하세요.</p>
+        </details>
+        <details class="faq">
+          <summary>물가상승률은 반영되나요?</summary>
+          <p>아니요. 실제 국민연금은 매년 전국소비자물가변동률에 따라 연금액이 조정되고, 연기 가산분도 함께 조정됩니다. 이 계산기는 정상 수령 기준 월 연금액을 고정한 명목 금액 비교이므로, 세금·건강보험료·물가를 반영한 실질 가치는 달라질 수 있습니다.</p>
+        </details>
+
+        <h2>공식 출처와 기준일</h2>
+        <ul class="source-list">
+          <li><b>국민연금공단</b> — 노령연금의 종류·출생연도별 지급개시연령 (<a href="https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0056M0.do" target="_blank" rel="noopener noreferrer">nps.or.kr</a>)</li>
+          <li><b>국민연금공단</b> — 자주 묻는 질문: 조기노령연금·연기연금·소득활동에 따른 감액, 2026년 A값 3,193,511원 (<a href="https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0100M0.do" target="_blank" rel="noopener noreferrer">nps.or.kr</a>) · 연금 수령액 늘리기 (<a href="https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0095M0.do" target="_blank" rel="noopener noreferrer">nps.or.kr</a>)</li>
+          <li><b>국민연금공단</b> 「2026년 국민연금 100문 100답」 (2026.7 발간) — 조기 70~99.5%, 연기 50~90% 일부 연기, A값+200만 원 감액 개정</li>
+          <li><b>국민연금법</b> 제61조(노령연금 수급권자)·제62조(지급의 연기에 따른 가산)·제63조(노령연금액)·제66조(조기노령연금의 지급 정지) (<a href="https://www.law.go.kr" target="_blank" rel="noopener noreferrer">law.go.kr</a>)</li>
+          <li><b>보건복지부</b> 「보험료율 13%, 소득대체율 43% 등 담은 연금개혁법안 국회 본회의 통과」 보도자료 (2025.3.20) · 국민연금공단 개정 국민연금법 안내 — 2026년 9.5% → 2027년 10.0% → 2033년 13% (<a href="https://www.mohw.go.kr" target="_blank" rel="noopener noreferrer">mohw.go.kr</a>)</li>
+          <li><b>머니체크랩</b> 9편 「국민연금 수령 시기 — 조기 −6% vs 연기 +7.2%」 (2026.12.30 공개 예정 · <a href="https://www.youtube.com/@moneychecklab" target="_blank" rel="noopener noreferrer">@moneychecklab</a>)</li>
+        </ul>
+
+        <!-- [AdSense 자리] 승인 후 아티클 하단에 광고 코드를 삽입할 수 있습니다. -->
+        <div class="disclaimer-box">
+          <strong>참고용 안내</strong> — 국민연금공단 nps.or.kr 기준 참고용 계산이며, 실제 금액은 물가상승률·세금·건보료 반영 전 단순 비교입니다.
+          실제 수령액은 개인의 가입기간·소득 이력, 매년 물가상승률에 따른 연금액 조정, 연금소득세·건강보험료·기초연금·유족연금, 수급 중 소득 활동에 따른 감액에 따라 달라집니다.
+          최종 예상액과 신청 요건은 국민연금공단 ‘내 연금 알아보기’와 고객센터(1355), 가까운 지사에서 확인하세요. 이 페이지는 특정 금융상품 가입을 권유하지 않습니다.
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" aria-label="다른 무료 도구">
+    <div class="container container--narrow tool-crossnav">
+      <div class="section-head">
+        <span class="section-kicker">More Tools</span>
+        <h2 class="section-title">다른 무료 도구도 확인해 보세요</h2>
+      </div>
+      <div class="crossnav-grid">
+        <a class="crossnav-card" href="savings.html"><span><strong>적금·파킹통장 계산기</strong><span>세후 실수령액·실질 연이율</span></span><span class="arrow" aria-hidden="true">→</span></a>
+        <a class="crossnav-card" href="yearend.html"><span><strong>2027 연말정산 체크기</strong><span>예상 환급액 계산</span></span><span class="arrow" aria-hidden="true">→</span></a>
+        <a class="crossnav-card" href="stock.html"><span><strong>주식 재무지표 자가진단</strong><span>PER·PBR·ROE·부채비율</span></span><span class="arrow" aria-hidden="true">→</span></a>
+        <a class="crossnav-card" href="supplement.html"><span><strong>영양제 상한선·궁합</strong><span>8가지 영양제 체크</span></span><span class="arrow" aria-hidden="true">→</span></a>
+        <a class="crossnav-card" href="omega3.html"><span><strong>오메가3 EPA+DHA 합산</strong><span>총 함량 대비 순도·식약처 기준</span></span><span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="index.html" aria-label="체크랩 홈">
+        <span class="brand-mark" aria-hidden="true">✓</span>
+        <span class="brand-text"><strong>체크랩</strong><small>CHECKLAB</small></span>
+      </a>
+      <p>머니체크랩·건강체크랩 영상에서 다룬 숫자를 직접 계산해 보는 무료 도구 모음입니다. 모든 계산은 이용자의 브라우저에서만 이루어지며 입력값은 서버로 전송·저장되지 않습니다.</p>
+    </div>
+    <div>
+      <p class="footer-title">무료 도구</p>
+      <ul class="footer-links">
+        <li><a href="savings.html">적금·파킹통장 세후 실수령 계산기</a></li>
+        <li><a href="yearend.html">2027 연말정산 공제·환급금 체크기</a></li>
+        <li><a href="stock.html">주식 재무지표 자가진단기</a></li>
+        <li><a href="pension.html">국민연금 수령 시기 손익분기점 계산기</a></li>
+        <li><a href="supplement.html">영양제 상한선·궁합 체크기</a></li>
+        <li><a href="omega3.html">오메가3 EPA+DHA 합산 체크기</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-title">채널 · 안내</p>
+      <ul class="footer-links">
+        <li><a href="https://www.youtube.com/@moneychecklab" target="_blank" rel="noopener noreferrer">머니체크랩 ↗</a></li>
+        <li><a href="https://www.youtube.com/@healthchecklab_kr" target="_blank" rel="noopener noreferrer">건강체크랩 ↗</a></li>
+        <li><a href="about.html">사이트 소개</a></li>
+        <li><a href="privacy.html">개인정보처리방침</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© 2026 체크랩 CHECKLAB. 무료 참고용 도구이며 특정 상품·종목·제품의 가입·투자·복용을 권하지 않습니다.</p>
+    <p>기준일 2026-12-29 · 공식 자료 기반</p>
+  </div>
+</footer>
+
+<script src="assets/js/common.js" defer></script>
+<script src="assets/js/pension.js" defer></script>
+</body>
+</html>
