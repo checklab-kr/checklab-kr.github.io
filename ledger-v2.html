@@ -46,6 +46,12 @@
   --bonus-bg:#FFF6E0;
   --bonus-line:#E4BF62;
   --bonus-lbl:#7A5200;
+  /* 백업 저장·불러오기 버튼 — 금색(유튜브)보다 차분한 블루그레이 톤, 글자 대비 8.4:1 */
+  --backup-bg:#EEF4FA;
+  --backup-line:#7FA3C4;
+  --backup-ink:#1A4971;
+  --backup-bg-press:#DDEAF6;
+  --backup-line-press:#6F97BC;
   --out-bg:#EDF0F4;
   /* 주간 합계 목표 필 색 구간 (150 미만 앰버 · 150~249 블루 · 250~299 틸 · 300 이상 그린) — 글자 대비 4.5:1 이상 */
   --pill-amber-bg:#b45309;
@@ -88,6 +94,12 @@
     --bonus-bg:rgba(245,190,60,.12);
     --bonus-line:rgba(245,190,60,.5);
     --bonus-lbl:#FFD166;
+    /* 백업 저장·불러오기 버튼 — 은은한 쿨 스카이블루 톤, 글자 대비 11.7:1 */
+    --backup-bg:rgba(139,216,255,.10);
+    --backup-line:rgba(139,216,255,.45);
+    --backup-ink:#DDF3FF;
+    --backup-bg-press:rgba(139,216,255,.20);
+    --backup-line-press:rgba(139,216,255,.62);
     --out-bg:rgba(255,255,255,.055);
     --pill-amber-bg:#f59e0b;
     --pill-amber-fg:#111827;
@@ -838,15 +850,15 @@ button{ cursor:pointer; }
   min-height:40px; padding:0 10px;
   display:flex; align-items:center; justify-content:center;
   border-radius:10px;
-  border:1px solid var(--line);
-  background:var(--card);
-  color:var(--ink);
+  border:1px solid var(--backup-line);
+  background:var(--backup-bg);
+  color:var(--backup-ink);
   font-size:13.5px; font-weight:800; text-decoration:none;
   cursor:pointer; white-space:nowrap;
   -webkit-tap-highlight-color:transparent;
   transition:transform .12s ease-out, background .15s ease-out;
 }
-.tq-btn:active{ transform:scale(.98); background:var(--fill); }
+.tq-btn:active{ transform:scale(.98); background:var(--backup-bg-press); border-color:var(--backup-line-press); }
 
 /* ---------- week card separate Backup Save, Restore & YouTube boxes ---------- */
 .wk-actions{
@@ -858,15 +870,16 @@ button{ cursor:pointer; }
   min-height:40px; padding:0 10px;
   display:flex; align-items:center; justify-content:center;
   border-radius:10px;
-  border:1px solid var(--line);
-  background:var(--card);
-  color:var(--ink);
+  border:1px solid var(--backup-line);
+  background:var(--backup-bg);
+  color:var(--backup-ink);
   font-size:13.5px; font-weight:800;
   cursor:pointer; white-space:nowrap;
   -webkit-tap-highlight-color:transparent;
+  transition:transform .12s ease-out, background .15s ease-out;
 }
 .wk-act-backup:active,
-.wk-act-restore:active{ transform:scale(.98); background:var(--fill); }
+.wk-act-restore:active{ transform:scale(.98); background:var(--backup-bg-press); border-color:var(--backup-line-press); }
 .wk-channels{
   grid-column:1 / -1;
   border:1px solid var(--bonus-line);
